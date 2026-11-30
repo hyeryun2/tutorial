@@ -1,0 +1,47 @@
+{
+  "brand": "MISSHA",
+  "raw_dir": "/tmp/work/raw",
+  "work_dir": "/tmp/work/edit",
+  "output": {
+    "en": "/tmp/work/edit/MISSHA_unboxing_shorts.mp4",
+    "zh": "/tmp/work/edit/MISSHA_unboxing_XHS_zh.mp4"
+  },
+  "_note_clips": "[file-prefix in raw_dir, start sec, duration sec]. Hook = 0.35-0.5s flashes of the most eye-catching products FIRST (glow balm, cushion), ending on a 1.6s handheld full-haul shot.",
+  "hook_clips": [
+    ["v4", 102.3, 0.5], ["v3", 46.5, 0.4], ["v4", 27.2, 0.4], ["v4", 47.0, 0.35], ["v4", 2.6, 0.35], ["v6", 0.2, 1.6]
+  ],
+  "body_clips": [
+    ["v2", 19.3, 4.7], ["v4", 1.5, 4.5], ["v4", 26.0, 3.4], ["v4", 45.6, 3.9], ["v3", 45.0, 4.4],
+    ["v4", 101.6, 3.6], ["v3", 72.2, 3.6], ["v7", 0.0, 2.1], ["v8", 0.0, 3.4]
+  ],
+  "text": {
+    "en": {
+      "hook": {"title": "MY MISSHA HAUL", "price": "₩57,600?!", "sub": "(that's about $40)"},
+      "body": [
+        ["20 years with the same\nK-beauty brand.\nHere's what I bought\nthis time.", null],
+        ["This makeup remover\nis my holy grail.\nGentle, but it takes\neverything off.", {"name": "Perfect Lip & Eye Makeup Remover", "price": "₩13,500 for 2"}],
+        ["Their eyeshadows?\nAlways gorgeous.", {"name": "Triple Shadow", "price": "₩5,600 + 1 FREE"}],
+        ["And this brow pencil?\nNo reason.\nIt was just cheap.", {"name": "Perfect Eyebrow Styler", "price": "₩3,500"}],
+        ["I've tried so many cushions,\nbut very few beat MISSHA\nfor me.", {"name": "Radiance Perfect-Fit Cushion", "price": "₩11,000"}],
+        ["And this bestselling\nGlow Skin Balm?\nI'm finally giving it a try.", {"name": "Glow Skin Balm 50ml", "price": "₩24,000"}],
+        ["Everything was on sale,\nand look at all\nthese freebies!", {"name": "Glow Skin Balm 20ml", "price": "FREE GIFT"}],
+        ["Which one should\nI review first?", null],
+        ["Which one should\nI review first?", null]
+      ]
+    },
+    "zh": {
+      "hook": {"title": "这一堆谜尚只要", "price": "₩57,600?!", "sub": "(约¥290)"},
+      "body": [
+        ["用了20年的韩国美妆品牌\n这次又买了这些", null],
+        ["这款卸妆液是我的本命！\n很温和，但卸得超干净", {"name": "唇眼卸妆液", "price": "₩13,500 / 两瓶"}],
+        ["他家的眼影？\n一直都很好看", {"name": "三色眼影", "price": "₩5,600 + 送1个"}],
+        ["还有这支眉笔？\n没什么理由\n就是因为便宜", {"name": "完美眉笔", "price": "₩3,500"}],
+        ["试过那么多气垫\n能打败MISSHA的\n真的没几个", {"name": "Radiance 光彩气垫", "price": "₩11,000"}],
+        ["还有这款爆款\nGlow Skin Balm\n终于入手试试了", {"name": "Glow 光泽霜 50ml", "price": "₩24,000"}],
+        ["全部都在打折\n还送了这么多赠品！", {"name": "Glow 光泽霜 20ml", "price": "免费赠品"}],
+        ["你们想先看\n哪个的测评？", null],
+        ["你们想先看\n哪个的测评？", null]
+      ]
+    }
+  }
+}
