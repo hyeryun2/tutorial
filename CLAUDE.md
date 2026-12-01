@@ -13,9 +13,11 @@ Source footage lives in Google Drive under `Rianmaeng_shorts/<topic>` (e.g. `GRW
 - Title card: cream box with the title line, then a large pink word (e.g. "GRWM") with a white outline and a small ♡.
 - Avoid emoji in burned-in text (the font has no emoji glyphs); ♡ and ★ render fine.
 
+- **Burned-in captions are in English** (product names in their official English spelling). Auto-shrink long captions so they never run past the frame edge.
+
 ### Content preferences
 - Name the products used on screen (brand + product name). If a label is not readable, ask instead of guessing.
-- Show skincare patting moments; don't cut them out.
+- Show skincare patting moments; don't cut them out. Cut skincare with rhythm, ~1–1.4s per shot: show product → apply → "pat pat" → next product → apply → "pat pat". No long gaps between steps.
 - Only one wave/goodbye shot at the end.
 - Tone: casual, "꾸안꾸" (effortless-but-styled) feel. Later steps can be sped up to show rushing, with a speed tag.
 
