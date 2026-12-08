@@ -74,7 +74,7 @@ items = [(None, 1180, [("MAENGSOO  ·  CHEONAN, KOREA", SOFT)], F("SemiBold", 26
          (None, 1222, [("천안 맹수", WHITE)], F("ExtraBold", 68), -2)]
 y = 1345
 for lab, val, eng in [("가격", "1인 50,000원", "₩50,000 per person"), ("소요", "약 1시간", "About 1 hour"),
-                      ("주차", "무료 주차", "Free parking"), ("예약", "네이버 사전 예약", "Book on Naver"),
+                      ("주차", "무료 주차", "Free parking"), ("예약", "네이버 사전 예약", "DM to book"),
                       ("", "당일 예약은 전화 문의", "Same-day: call us")]:
     if lab: items.append((150, y + 5, [(lab, WARM)], lf, 2))
     items.append((260, y, [(val, WHITE)], vf, 0))
