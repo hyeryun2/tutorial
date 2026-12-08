@@ -1,46 +1,87 @@
 import sys, os
-sys.path.insert(0, "")
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 FD, BGD, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 os.makedirs(OUT, exist_ok=True)
 W, H = 1080, 1920
 def F(w, s): return ImageFont.truetype(f"{FD}/Pretendard-{w}.otf", s)
-WHITE = (255, 255, 255, 255); SOFT = (255, 255, 255, 220); WARM = (255, 236, 196, 255)
+CORAL = (250, 111, 82, 255); NAVY = (11, 38, 77, 255); CREAM = (252, 248, 239, 255)
+WHITE = (255, 255, 255, 255); PEACH = (248, 176, 145, 255)
+SAFE_T, SAFE_B = 240, 1680   # 3:4 profile-grid area
 
-def tw(d, t, f, tr): return sum(d.textlength(c, font=f) + tr for c in t) - tr
-
-def layer(items):
+def shadow_text(base, items):
     txt = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(txt)
-    for y, runs, f, tr in items:
-        x = (W - tw(d, "".join(r[0] for r in runs), f, tr)) / 2
-        for t, c in runs:
-            for ch in t:
-                d.text((x, y), ch, font=f, fill=c); x += d.textlength(ch, font=f) + tr
+    for x, y, t, f, c, tr in items:
+        for ch in t:
+            d.text((x, y), ch, font=f, fill=c); x += d.textlength(ch, font=f) + tr
     a = txt.split()[3]
-    s1 = Image.new("RGBA", (W, H), (0, 0, 0, 0)); s1.putalpha(a.point(lambda v: v * 0.75)); s1 = s1.filter(ImageFilter.GaussianBlur(18))
-    s2 = Image.new("RGBA", (W, H), (0, 0, 0, 0)); s2.putalpha(a.point(lambda v: v * 0.55)); s2 = s2.filter(ImageFilter.GaussianBlur(3))
-    o = Image.alpha_composite(Image.new("RGBA", (W, H)), s1); o.alpha_composite(s2, (0, 2))
-    return Image.alpha_composite(o, txt)
+    s = Image.new("RGBA", (W, H), (0, 0, 0, 0)); s.putalpha(a.point(lambda v: v * 0.45)); s = s.filter(ImageFilter.GaussianBlur(10))
+    return Image.alpha_composite(Image.alpha_composite(base, s), txt)
 
 def grad(y0, y1, amax, up=False):
     g = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(g)
     for y in range(y0, y1):
         r = (y - y0) / (y1 - y0); r = 1 - r if up else r
-        d.line([(0, y), (W, y)], fill=(0, 0, 0, int(amax * r ** 1.5)))
+        d.line([(0, y), (W, y)], fill=(4, 14, 30, int(amax * r ** 1.3)))
     return g
 
-def make(bg, name, y, eng=False, top=False):
-    im = Image.open(f"{BGD}/{bg}").convert("RGBA")
-    im = Image.alpha_composite(im, grad(0, 900, 130, up=True) if top else grad(y - 300, H, 165))
-    items = [(y, [("CHEONAN DATE IDEA", SOFT)], F("Medium", 32), 10),
-             (y + 60, [("천안 ", WHITE), ("이색데이트", WARM)], F("ExtraBold", 132), -4),
-             (y + 238, [("밥·카페 말고, 이런 데이트 어때?", WHITE)], F("SemiBold", 54), -1)]
+def header(im, dark=False):
+    d = ImageDraw.Draw(im); c = NAVY if dark else WHITE
+    f = F("Bold", 34); d.text((72, SAFE_T + 40), "TRAVEL_RIAN", font=f, fill=c)
+    w = d.textlength("TRAVEL_RIAN", font=f); d.line([(72, SAFE_T + 92), (72 + w, SAFE_T + 92)], fill=c, width=3)
+    r = "DATE GUIDE"; d.text((W - 72 - d.textlength(r, font=f), SAFE_T + 40), r, font=f, fill=c)
+
+# ---- A: photo cover (Vienna style) ----
+def photo_cover(bg, name, eng=False, flip=True, off=0, top=1250, amax=215):
+    ph = Image.open(f"{BGD}/{bg}").convert("RGBA")
+    if flip: ph = ph.transpose(Image.FLIP_LEFT_RIGHT)
+    im = Image.new("RGBA", (W, H), (4, 14, 30, 255)); im.alpha_composite(ph, (0, off))
+    if off:
+        g = Image.new("RGBA", (W, H)); gd = ImageDraw.Draw(g)
+        for y in range(off, off + 380):
+            gd.line([(0, y), (W, y)], fill=(4, 14, 30, int(255 * (1 - (y - off) / 380) ** 1.4)))
+        im = Image.alpha_composite(im, g)
+    im = Image.alpha_composite(im, grad(0, top, amax, up=True))
+    im = Image.alpha_composite(im, grad(1500, H, 150))
+    header(im)
+    T = F("Black", 124); y = SAFE_T + 190
+    items = [(72, y, "천안", T, WHITE, -4),
+             (72, y + 148, "이색 실내데이트", T, CORAL, -5),
+             (72, y + 296, "원석 키링 만들기", T, WHITE, -5)]
+    sub = F("SemiBold", 50)
+    items += [(76, y + 470, "밥·카페 데이트 지겨울 때", sub, WHITE, -1),
+              (76, y + 536, "여기 어때요?", sub, WHITE, -1)]
     if eng:
-        items.append((y + 330, [("Make your own gemstone keyring together", SOFT)], F("Medium", 38), 0))
-    im = Image.alpha_composite(im, layer(items))
+        items.append((76, y + 616, "Make your own gemstone keyring together", F("SemiBold", 34), WHITE, 0))
+    im = shadow_text(im, items)
+    d = ImageDraw.Draw(im); d.text((72, SAFE_B - 70), "CHEONAN, KOREA", font=F("Bold", 34), fill=WHITE)
     im.convert("RGB").save(f"{OUT}/{name}.jpg", quality=95)
 
-make("bg_193359_3.0.jpg", "썸네일_A_크리스마스", 1190)
-make("bg_193359_3.0.jpg", "썸네일_A_크리스마스_영문", 1150, eng=True)
-make("bg_193424_1.0.jpg", "썸네일_B_손바닥", 1190)
-make("bg_201412_2.0.jpg", "썸네일_C_파우치", 300, top=True)
+# ---- B: cream editorial cover (Hong Kong style) ----
+def cream_cover(bg, name, crop_y=520):
+    im = Image.new("RGBA", (W, H), CREAM); d = ImageDraw.Draw(im)
+    header(im, dark=True)
+    d.line([(72, SAFE_T + 112), (W - 72, SAFE_T + 112)], fill=NAVY, width=2)
+    y = SAFE_T + 160
+    chip = "천안 실내데이트"; cf = F("Bold", 42); cw = d.textlength(chip, font=cf)
+    d.rectangle([72, y, 72 + cw + 44, y + 72], fill=CORAL); d.text((94, y + 10), chip, font=cf, fill=WHITE)
+    T = F("Black", 112)
+    d.text((70, y + 100), "세상에 하나뿐인", font=T, fill=NAVY)
+    d.text((70, y + 236), "원석 키링 만들기", font=T, fill=CORAL)
+    d.text((74, y + 384), "가격 · 소요시간 · 예약 방법 총정리", font=F("Bold", 48), fill=NAVY)
+    ph = Image.open(f"{BGD}/{bg}").convert("RGBA")
+    pw, phh = W - 144, 560
+    ph = ph.resize((pw, int(ph.height * pw / ph.width)), Image.LANCZOS).crop((0, crop_y, pw, crop_y + phh))
+    py = y + 470; im.alpha_composite(ph, (72, py))
+    d = ImageDraw.Draw(im); ny = py + phh + 36
+    d.rectangle([72, ny, 82, ny + 100], fill=CORAL)
+    nf = F("Bold", 40)
+    d.text((108, ny - 2), "밥·카페 말고 색다른 연말 데이트!", font=nf, fill=NAVY)
+    d.text((108, ny + 52), "1인 5만원 · 약 1시간 · 무료 주차", font=nf, fill=NAVY)
+    d.line([(72, SAFE_B - 20), (W - 72, SAFE_B - 20)], fill=NAVY, width=2)
+    im.convert("RGB").save(f"{OUT}/{name}.jpg", quality=95)
+
+photo_cover("bg_193359.jpg", "썸네일_A_포토", off=560, top=900, amax=120)
+photo_cover("bg_193359.jpg", "썸네일_A_포토_영문", eng=True, off=620, top=900, amax=120)
+photo_cover("bg_201412.jpg", "썸네일_D_포토_파우치", flip=False, off=380, top=900, amax=120)
+cream_cover("bg_193652.jpg", "썸네일_B_크림", crop_y=560)
+cream_cover("bg_193424.jpg", "썸네일_C_크림_손", crop_y=300)
