@@ -1,0 +1,27 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Hook,Noto Sans CJK KR,104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,4,8,60,60,330,1
+Style: Main,Noto Sans CJK KR,98,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,7,3,2,50,50,560,1
+Style: Tag,Noto Sans CJK KR,60,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,1,0,0,0,100,100,0,0,3,14,0,8,60,60,700,1
+Style: Info,Noto Sans CJK KR,62,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,1,0,0,0,100,100,0,0,3,26,0,2,80,80,170,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.00,Hook,,0,0,0,,{\fad(0,120)\t(0,180,\fscx112\fscy112)\t(180,320,\fscx100\fscy100)}맨날 {\c&H5CE1FF&}밥 먹고 카페{\c&HFFFFFF&} 가는\N데이트가 지겹다면?
+Dialogue: 0,0:00:03.00,0:00:05.00,Tag,,0,0,0,,{\3c&HC8552E&\fad(100,0)}천안에서 발견한
+Dialogue: 0,0:00:03.00,0:00:05.00,Main,,0,0,0,,{\fad(100,0)}{\c&H5CE1FF&}이색 실내데이트{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.00,0:00:08.00,Main,,0,0,0,,{\fad(100,0)}취향대로\N{\c&H5CE1FF&}원석{\c&HFFFFFF&}을 고르고
+Dialogue: 0,0:00:08.00,0:00:11.00,Main,,0,0,0,,{\fad(100,0)}원하는 {\c&H5CE1FF&}장식{\c&HFFFFFF&}으로\N조합해서
+Dialogue: 0,0:00:11.00,0:00:14.00,Main,,0,0,0,,{\fad(100,0)}{\c&H5CE1FF&}세상에 하나뿐인{\c&HFFFFFF&}\N키링 만들기
+Dialogue: 0,0:00:14.00,0:00:17.00,Main,,0,0,0,,{\fad(100,0)}똥손인 나도\N{\c&H5CE1FF&}만들 수 있음!{\c&HFFFFFF&}
+Dialogue: 0,0:00:17.00,0:00:20.00,Main,,0,0,0,,{\fad(100,0)}{\c&H5CE1FF&}사부작사부작{\c&HFFFFFF&}\N만드는 재미까지
+Dialogue: 0,0:00:20.00,0:00:23.00,Main,,0,0,0,,{\fad(100,0)}남자친구\N{\c&HFFB24A&}연말 선물 완성 ♥
+Dialogue: 0,0:00:23.00,0:00:26.00,Main,,0,0,0,,{\fad(100,0)}커플끼리 {\c&H5CE1FF&}서로 만들어줘도{\c&HFFFFFF&}\N좋을 듯!
+Dialogue: 0,0:00:26.00,0:00:30.35,Hook,,0,0,0,,{\fad(150,0)}이번 연말엔\N{\c&H5CE1FF&}색다른 데이트{\c&HFFFFFF&} 어때요?
+Dialogue: 0,0:00:26.30,0:00:30.35,Info,,0,0,0,,{\fad(200,0)}천안 맹수 MAENGSOO\N{\fs48}1인 5만원 · 약 1시간 · 무료주차\N{\c&H5CE1FF&}네이버 사전예약
