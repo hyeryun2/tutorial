@@ -60,3 +60,31 @@ def card_cover(bg, name):
 reel_cover("20261203_202122.jpg", "썸네일_1_릴스_차키", "자동차 키에 달면 이런 느낌", "천안에서 직접 만든 원석 키링", y=1300)
 reel_cover("1796308158557.jpg", "썸네일_2_릴스_크리스마스", "밥·카페 데이트 지겨울 때", "천안에서 이거 해보세요", y=1300)
 card_cover("1796308158466.jpg", "썸네일_3_카드뉴스형")
+
+# 3b) card-news cover with keyring kept clear of text: photo on top, text on dark lower area
+def card_cover_clear(photo, name, off=-80):
+    from PIL import ImageOps
+    ph = ImageOps.exif_transpose(Image.open(photo)).convert("RGBA")
+    ph = ph.resize((W, int(ph.height * W / ph.width)), Image.LANCZOS)
+    im = Image.new("RGBA", (W, H), (12, 14, 16, 255)); im.alpha_composite(ph, (0, off))
+    bot = off + ph.height
+    g = Image.new("RGBA", (W, H)); gd = ImageDraw.Draw(g)
+    for y in range(bot - 420, bot):
+        gd.line([(0, y), (W, y)], fill=(12, 14, 16, int(255 * ((y - (bot - 420)) / 420) ** 1.3)))
+    im = Image.alpha_composite(im, g)
+    chip(im, 64, 280, "TRAVEL_RIAN", F("Bold", 26), (120, 170, 235, 235), WHITE, padx=16)
+    y = 1060
+    chip(im, 64, y, "천안 실내데이트 · 솔직 후기", F("Bold", 32), CORAL, WHITE, padx=18)
+    T = F("Black", 96)
+    im = text(im, [(60, y + 76, [("밥·카페 말고", WHITE)], T, -4),
+                   (60, y + 190, [("원석 키링", WHITE)], T, -4),
+                   (60, y + 304, [("만들기 데이트!", CORAL)], T, -4),
+                   (66, y + 440, [("세상에 하나뿐인 키링, 1시간이면 완성", WHITE)], F("SemiBold", 38), -1)], sh=0.5, blur=8)
+    chip(im, 64, y + 508, "천안 맹수 · 1인 5만원 · 무료 주차", F("Bold", 32), (120, 170, 235, 235), WHITE, padx=18)
+    im.convert("RGB").save(f"{OUT}/{name}.jpg", quality=95)
+
+import sys as _s
+PH = _s.argv[4] if len(_s.argv) > 4 else None
+if PH:
+    card_cover_clear(f"{PH}/1796308158466.jpg", "썸네일_3_카드뉴스형_v2", off=-90)
+    card_cover_clear(f"{PH}/1796308158557.jpg", "썸네일_3_카드뉴스형_v2b", off=-120)
