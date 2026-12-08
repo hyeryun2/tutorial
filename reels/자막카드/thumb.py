@@ -42,9 +42,6 @@ def reel_cover(bg, name, l1, l2, y=1250):
     im = text(im, [(None, y, [(l1, WHITE)], f, -1), (None, y + 88, [(l2, WHITE)], f, -1)], sh=0.75, blur=12)
     im.convert("RGB").save(f"{OUT}/{name}.jpg", quality=95)
 
-reel_cover("bg_193359_3.0.jpg", "썸네일_1_릴스_크리스마스", "남자친구 연말 선물,", "천안에서 직접 만들었어요")
-reel_cover("bg_201412_2.0.jpg", "썸네일_2_릴스_파우치", "밥·카페 데이트 지겨울 때", "천안에서 이거 해보세요", y=1300)
-
 # 2) Card-news-style cover (like 서울랜드 / 대만 예스진지 covers)
 def card_cover(bg, name):
     im = Image.open(f"{BGD}/{bg}").convert("RGBA")
@@ -60,4 +57,6 @@ def card_cover(bg, name):
     chip(im, 64, y + 548, "천안 맹수 · 1인 5만원 · 무료 주차", F("Bold", 34), (120, 170, 235, 235), WHITE, padx=18)
     im.convert("RGB").save(f"{OUT}/{name}.jpg", quality=95)
 
-card_cover("bg_193359_3.0.jpg", "썸네일_3_카드뉴스형")
+reel_cover("20261203_202122.jpg", "썸네일_1_릴스_차키", "자동차 키에 달면 이런 느낌", "천안에서 직접 만든 원석 키링", y=1300)
+reel_cover("1796308158557.jpg", "썸네일_2_릴스_크리스마스", "밥·카페 데이트 지겨울 때", "천안에서 이거 해보세요", y=1300)
+card_cover("1796308158466.jpg", "썸네일_3_카드뉴스형")
