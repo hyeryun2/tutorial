@@ -15,19 +15,19 @@ Style: Star,DejaVu Sans,50,&H00FFFFFF,&H00FFFFFF,&H40D9C3F5,&H00000000,0,0,0,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:01.15,0:00:04.20,DDay,,0,0,0,,{\blur8\fscx85\fscy85\t(0,500,\fscx100\fscy100)\fad(300,0)}D-299
-Dialogue: 0,0:00:01.40,0:00:04.20,DSub,,0,0,0,,{\blur6\fad(300,0)}UNTIL MY WEDDING
-Dialogue: 0,0:00:02.30,0:00:04.20,Serif,,0,0,0,,{\blur8\fad(250,0)}and I'm still lazy.
-Dialogue: 0,0:00:04.20,0:00:08.70,Kicker,,0,0,0,,{\blur6\fad(200,0)\fs34\fsp5}STEP 01  ·  AESTURA A-CICA 365 TONER
-Dialogue: 0,0:00:04.20,0:00:08.70,Serif,,0,0,0,,{\blur8\fad(250,0)}a little hydration first
-Dialogue: 0,0:00:08.70,0:00:10.50,Serif,,0,0,0,,{\blur8\an2\pos(700,1450)\fad(150,0)}pat,{\alpha&HFF&\t(600,700,\alpha&H00&)} pat,{\alpha&HFF&\t(1200,1300,\alpha&H00&)} pat.
-Dialogue: 0,0:00:10.50,0:00:17.00,Kicker,,0,0,0,,{\blur6\fad(200,0)\fs34\fsp5}STEP 02  ·  ABIB COLLAGEN GEL MASK
-Dialogue: 0,0:00:10.50,0:00:17.00,Serif,,0,0,0,,{\blur8\fad(250,0)}collagen mask time
-Dialogue: 0,0:00:17.00,0:00:18.50,Serif,,0,0,0,,{\blur8\fad(150,0)}mask on.
-Dialogue: 0,0:00:18.50,0:00:20.50,Serif,,0,0,0,,{\blur8\fad(250,0)}why do one thing\Nwhen you can do two?
-Dialogue: 0,0:00:20.50,0:00:21.80,Serif,,0,0,0,,{\blur8\fad(150,0)}& done.
-Dialogue: 0,0:00:21.80,0:00:23.80,Kicker,,0,0,0,,{\blur6\fad(200,0)}SEE YOU IN THE NEXT
-Dialogue: 0,0:00:21.80,0:00:23.80,Serif,,0,0,0,,{\blur8\fad(250,0)}Lazy Bride Diary
+Dialogue: 0,0:00:01.15,0:00:05.62,DDay,,0,0,0,,{\blur8\fscx85\fscy85\t(0,500,\fscx100\fscy100)\fad(300,0)}D-299
+Dialogue: 0,0:00:01.40,0:00:05.62,DSub,,0,0,0,,{\blur6\fad(300,0)}UNTIL MY WEDDING
+Dialogue: 0,0:00:02.30,0:00:05.62,Serif,,0,0,0,,{\blur8\fad(250,0)}and I'm still lazy.
+Dialogue: 0,0:00:05.62,0:00:10.12,Kicker,,0,0,0,,{\blur6\fad(200,0)\fs34\fsp5}STEP 01  ·  AESTURA A-CICA 365 TONER
+Dialogue: 0,0:00:05.62,0:00:10.12,Serif,,0,0,0,,{\blur8\fad(250,0)}a little hydration first
+Dialogue: 0,0:00:10.12,0:00:11.92,Serif,,0,0,0,,{\blur8\an2\pos(700,1450)\fad(150,0)}pat,{\alpha&HFF&\t(600,700,\alpha&H00&)} pat,{\alpha&HFF&\t(1200,1300,\alpha&H00&)} pat.
+Dialogue: 0,0:00:11.92,0:00:18.42,Kicker,,0,0,0,,{\blur6\fad(200,0)\fs34\fsp5}STEP 02  ·  ABIB COLLAGEN GEL MASK
+Dialogue: 0,0:00:11.92,0:00:18.42,Serif,,0,0,0,,{\blur8\fad(250,0)}collagen mask time
+Dialogue: 0,0:00:18.42,0:00:19.92,Serif,,0,0,0,,{\blur8\fad(150,0)}mask on.
+Dialogue: 0,0:00:19.92,0:00:21.92,Serif,,0,0,0,,{\blur8\fad(250,0)}why do one thing\Nwhen you can do two?
+Dialogue: 0,0:00:21.92,0:00:23.22,Serif,,0,0,0,,{\blur8\fad(150,0)}& done.
+Dialogue: 0,0:00:23.22,0:00:25.22,Kicker,,0,0,0,,{\blur6\fad(200,0)}SEE YOU IN THE NEXT
+Dialogue: 0,0:00:23.22,0:00:25.22,Serif,,0,0,0,,{\blur8\fad(250,0)}Lazy Bride Diary
 Dialogue: 1,0:00:00.05,0:00:01.00,Star,,0,0,0,,{\an5\pos(250,520)\fs60\blur2\fscx0\fscy0\t(0,250,\fscx100\fscy100)\t(450,895,\fscx0\fscy0\alpha&HFF&)\frz0\t(0,800,\frz90)}✦
 Dialogue: 1,0:00:00.15,0:00:01.00,Star,,0,0,0,,{\an5\pos(440,560)\fs44\blur2\fscx0\fscy0\t(0,250,\fscx100\fscy100)\t(450,885,\fscx0\fscy0\alpha&HFF&)\frz0\t(0,800,\frz90)}✦
 Dialogue: 1,0:00:00.22,0:00:01.00,Star,,0,0,0,,{\an5\pos(300,720)\fs36\blur2\fscx0\fscy0\t(0,250,\fscx100\fscy100)\t(450,878,\fscx0\fscy0\alpha&HFF&)\frz0\t(0,800,\frz90)}✦
