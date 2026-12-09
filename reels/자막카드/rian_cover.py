@@ -43,6 +43,7 @@ def soft(layer, op=0.4, r=8):
     s.putalpha(a.point(lambda v: int(v * op))); return s.filter(ImageFilter.GaussianBlur(r))
 
 LABEL, EN, KR = "TRAVEL DIARY  ·  CHEONAN", "My Little Joys", "세상에 하나뿐인 키링"
+KR_EN = "A one-of-a-kind keyring"
 
 # A) photo full-bleed (사진형 표지): Ivory text, Rose italic on photo
 def cover_photo(name, focus_y=0.42):
@@ -50,10 +51,11 @@ def cover_photo(name, focus_y=0.42):
     im = Image.alpha_composite(im, shade(1080, 1700, 175))
     t = Image.new("RGBA", (W, H)); d = ImageDraw.Draw(t)
     spaced(d, 80, SAFE_T + 40, "TRAVEL_RIAN", play(500, False, 30), IVORY, 7)
-    y = 1330
+    y = 1270
     spaced(d, 82, y, LABEL, play(500, False, 26), (247, 243, 234, 230), 6)
     d.text((76, y + 40), EN, font=play(400, True, 92), fill=ROSE)
     d.text((80, y + 170), KR, font=serif_kr(62), fill=IVORY)
+    d.text((82, y + 268), KR_EN, font=play(400, False, 34), fill=(247, 243, 234, 225))
     im = Image.alpha_composite(Image.alpha_composite(im, soft(t)), t)
     im.convert("RGB").save(f"{OUT}/{name}.jpg", quality=95)
 
@@ -67,8 +69,9 @@ def cover_ivory(name, focus_y=0.42):
     f = play(500, False, 24); spaced(d, (W - spaced_w(d, LABEL, f, 6)) / 2, y, LABEL, f, FOREST, 6)
     f = play(400, True, 84); d.text(((W - d.textlength(EN, font=f)) / 2, y + 34), EN, font=f, fill=DROSE)
     f = serif_kr(54); d.text(((W - d.textlength(KR, font=f)) / 2, y + 150), KR, font=f, fill=NAVY)
+    f = play(400, False, 32); d.text(((W - d.textlength(KR_EN, font=f)) / 2, y + 236), KR_EN, font=f, fill=FOREST)
     im.convert("RGB").save(f"{OUT}/{name}.jpg", quality=95)
-    return y + 150 + 70
+    return y + 236 + 44
 
 cover_photo("RIAN_릴스썸네일_A_사진형")
 print("ivory bottom", cover_ivory("RIAN_릴스썸네일_B_아이보리"))
