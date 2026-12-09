@@ -1,0 +1,43 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Serif,Cormorant Garamond Light SemiBold,118,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,0,-1,0,0,100,100,0,0,1,3,0,2,60,60,545,1
+Style: Kicker,Inter Medium,40,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,0,0,0,0,100,100,9,0,1,2,0,2,60,60,715,1
+Style: DDay,Cormorant Garamond Light SemiBold,210,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,0,-1,0,0,100,100,2,0,1,3,0,8,60,60,150,1
+Style: DSub,Inter Medium,40,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,0,0,0,0,100,100,12,0,1,2,0,8,60,60,400,1
+Style: Star,DejaVu Sans,50,&H00FFFFFF,&H00FFFFFF,&H40D9C3F5,&H00000000,0,0,0,0,100,100,0,0,1,3,0,5,0,0,0,1
+Style: KR,WenQuanYi Zen Hei,50,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,0,0,0,0,100,100,1,0,1,2,0,2,60,60,470,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.15,0:00:06.00,DDay,,0,0,0,,{\blur8\fscx85\fscy85\t(0,500,\fscx100\fscy100)\fad(300,0)}D-299
+Dialogue: 0,0:00:01.40,0:00:06.00,DSub,,0,0,0,,{\blur6\fad(300,0)}UNTIL MY WEDDING  ·  {\fsp3\fnWenQuanYi Zen Hei}距离婚礼
+Dialogue: 0,0:00:02.30,0:00:06.00,Serif,,0,0,0,,{\blur8\fad(250,0)}and I'm still lazy.
+Dialogue: 0,0:00:02.30,0:00:06.00,KR,,0,0,0,,{\blur6\fad(300,0)}懒人准新娘的晚间护肤
+Dialogue: 0,0:00:06.00,0:00:10.50,Kicker,,0,0,0,,{\blur6\fad(200,0)\fs34\fsp5}STEP 01  ·  AESTURA A-CICA 365 TONER
+Dialogue: 0,0:00:06.00,0:00:10.50,Serif,,0,0,0,,{\blur8\fad(250,0)}a little hydration first
+Dialogue: 0,0:00:06.00,0:00:10.50,KR,,0,0,0,,{\blur6\fad(300,0)}先来点补水
+Dialogue: 0,0:00:10.50,0:00:12.30,Serif,,0,0,0,,{\blur8\an2\pos(700,1375)\fad(150,0)}pat,{\alpha&HFF&\t(600,700,\alpha&H00&)} pat,{\alpha&HFF&\t(1200,1300,\alpha&H00&)} pat.
+Dialogue: 0,0:00:10.50,0:00:12.30,KR,,0,0,0,,{\blur6\an2\pos(700,1450)\fad(150,0)}拍{\alpha&HFF&\t(600,700,\alpha&H00&)} 拍{\alpha&HFF&\t(1200,1300,\alpha&H00&)} 拍
+Dialogue: 0,0:00:12.30,0:00:18.80,Kicker,,0,0,0,,{\blur6\fad(200,0)\fs34\fsp5}STEP 02  ·  ABIB COLLAGEN GEL MASK
+Dialogue: 0,0:00:12.30,0:00:18.80,Serif,,0,0,0,,{\blur8\fad(250,0)}collagen mask time
+Dialogue: 0,0:00:12.30,0:00:18.80,KR,,0,0,0,,{\blur6\fad(300,0)}胶原蛋白面膜时间
+Dialogue: 0,0:00:18.80,0:00:20.30,Serif,,0,0,0,,{\blur8\fad(150,0)}mask on.
+Dialogue: 0,0:00:18.80,0:00:20.30,KR,,0,0,0,,{\blur6\fad(300,0)}面膜敷上
+Dialogue: 0,0:00:20.30,0:00:22.30,Serif,,0,0,0,,{\blur8\fad(250,0)}why do one thing\Nwhen you can do two?
+Dialogue: 0,0:00:20.30,0:00:22.30,KR,,0,0,0,,{\blur6\fad(300,0)}效率最重要 哈哈
+Dialogue: 0,0:00:22.30,0:00:23.60,Serif,,0,0,0,,{\blur8\fad(150,0)}& done.
+Dialogue: 0,0:00:22.30,0:00:23.60,KR,,0,0,0,,{\blur6\fad(300,0)}搞定！
+Dialogue: 0,0:00:23.60,0:00:25.60,Kicker,,0,0,0,,{\blur6\fad(200,0)}SEE YOU IN THE NEXT
+Dialogue: 0,0:00:23.60,0:00:25.60,Serif,,0,0,0,,{\blur8\fad(250,0)}Lazy Bride Diary
+Dialogue: 0,0:00:23.60,0:00:25.60,KR,,0,0,0,,{\blur6\fad(300,0)}下次见！
+Dialogue: 1,0:00:00.05,0:00:01.00,Star,,0,0,0,,{\an5\pos(250,520)\fs60\blur2\fscx0\fscy0\t(0,250,\fscx100\fscy100)\t(450,895,\fscx0\fscy0\alpha&HFF&)\frz0\t(0,800,\frz90)}✦
+Dialogue: 1,0:00:00.15,0:00:01.00,Star,,0,0,0,,{\an5\pos(440,560)\fs44\blur2\fscx0\fscy0\t(0,250,\fscx100\fscy100)\t(450,885,\fscx0\fscy0\alpha&HFF&)\frz0\t(0,800,\frz90)}✦
+Dialogue: 1,0:00:00.22,0:00:01.00,Star,,0,0,0,,{\an5\pos(300,720)\fs36\blur2\fscx0\fscy0\t(0,250,\fscx100\fscy100)\t(450,878,\fscx0\fscy0\alpha&HFF&)\frz0\t(0,800,\frz90)}✦
+Dialogue: 1,0:00:00.08,0:00:01.00,Star,,0,0,0,,{\an5\pos(460,700)\fs30\blur2\fscx0\fscy0\t(0,250,\fscx100\fscy100)\t(450,892,\fscx0\fscy0\alpha&HFF&)\frz0\t(0,800,\frz90)}✦
