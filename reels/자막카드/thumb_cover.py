@@ -25,4 +25,4 @@ def cover(photo, name, off, ty=1110, gstart=None):
                    (66, y + 362, [("세상에 하나뿐인 원석 키링 만들기", WHITE)], F("SemiBold", 44), -1)], sh=0.5, blur=8)
     im.convert("RGB").save(f"{OUT}/{name}.jpg", quality=95)
 
-cover("user_xmas.jpg", "user", -110, ty=1190, gstart=1000)
+cover("user_xmas_smooth.jpg", "user", -110, ty=1190, gstart=1000)
