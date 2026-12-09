@@ -1,0 +1,8 @@
+# Lazy Bride Diaries — 자막 스타일 (시리즈 고정)
+
+- 메인 문구: Cormorant Garamond SemiBold Italic, 소문자, 118px, 흰색 + 은은한 블러 그림자
+- 라벨(키커): Inter Medium, 대문자, 40px, 자간 넓게 (예: STEP 01 · AESTURA)
+- D-day: Cormorant Garamond Italic 210px 상단 + "UNTIL MY WEDDING" Inter 라벨
+- 화면 위/아래 은은한 블랙 그라데이션으로 가독성 확보 (박스·형광색·팝 효과 사용 안 함)
+- 오프닝: 검은 화면 속 작은 원(얼굴) + 반짝이 → 원이 열리며 시작 (아이리스 인)
+- 서식 파일: ep01-night-mask/subtitles_EN.ass
