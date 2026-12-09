@@ -34,7 +34,7 @@ def soft_shadow(layer, op=0.35, r=10):
     s = Image.new("RGBA", layer.size, (0, 0, 0, 0)); s.putalpha(a.point(lambda v: int(v * op)))
     return s.filter(ImageFilter.GaussianBlur(r))
 
-def make(photo, name, label="KOREAN LIFE", t1="My Little", t2="Joys", sub="세상에 하나뿐인 키링",
+def make(photo, name, label="TRAVEL_RIAN", t1="My Little", t2="Joys", sub="세상에 하나뿐인 키링",
          focus_y=0.5, dim=0.0, ty=1280):
     im = fit(photo, focus_y, dim)
     im = Image.alpha_composite(im, vgrad(0, 520, 110, 0))          # gentle top shade for label
