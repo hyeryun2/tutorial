@@ -18,10 +18,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 0,0:00:01.00,0:00:03.00,DDay,,0,0,0,,{\blur8\fad(200,0)}D-299
 Dialogue: 0,0:00:01.15,0:00:03.00,DSub,,0,0,0,,{\blur6\fad(300,0)}UNTIL MY WEDDING
 Dialogue: 0,0:00:01.40,0:00:03.00,Serif,,0,0,0,,{\blur8\fad(250,0)}and I'm still lazy.
-Dialogue: 0,0:00:03.00,0:00:06.00,Kicker,,0,0,0,,{\blur6\fad(200,0)}STEP 01  ·  AESTURA
+Dialogue: 0,0:00:03.00,0:00:06.00,Kicker,,0,0,0,,{\blur6\fad(200,0)\fs34\fsp5}STEP 01  ·  AESTURA A-CICA 365 TONER
 Dialogue: 0,0:00:03.00,0:00:06.00,Serif,,0,0,0,,{\blur8\fad(250,0)}a little hydration first
 Dialogue: 0,0:00:06.00,0:00:09.00,Serif,,0,0,0,,{\blur8\an2\pos(700,1450)\fad(150,0)}pat,{\alpha&HFF&\t(1000,1150,\alpha&H00&)} pat,{\alpha&HFF&\t(2000,2150,\alpha&H00&)} pat.
-Dialogue: 0,0:00:09.00,0:00:12.97,Kicker,,0,0,0,,{\blur6\fad(200,0)}STEP 02  ·  ABIB
+Dialogue: 0,0:00:09.00,0:00:12.97,Kicker,,0,0,0,,{\blur6\fad(200,0)\fs34\fsp5}STEP 02  ·  ABIB COLLAGEN GEL MASK
 Dialogue: 0,0:00:09.00,0:00:12.97,Serif,,0,0,0,,{\blur8\fad(250,0)}collagen mask time
 Dialogue: 0,0:00:12.97,0:00:14.47,Serif,,0,0,0,,{\blur8\fad(150,0)}mask on.
 Dialogue: 0,0:00:14.47,0:00:17.47,Serif,,0,0,0,,{\blur8\fad(250,0)}why do one thing\Nwhen you can do two?
