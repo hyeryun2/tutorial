@@ -21,4 +21,4 @@ Dialogue: 0,0:00:00.10,0:00:02.50,En,,0,0,0,,{\fad(150,100)}A resort in Da Nang 
 ; 엔딩 카드: 장소명(Title) + 부제(Sub2, 코랄) + 시그니처 문구(Small)
 Dialogue: 2,0:00:17.20,0:00:20.50,Title,,0,0,0,,{\pos(540,470)\fad(150,0)\fscx60\fscy60\t(0,220,\fscx108\fscy108)\t(220,350,\fscx100\fscy100)}GRANDVRIO
 Dialogue: 2,0:00:17.50,0:00:20.50,Sub2,,0,0,0,,{\pos(540,600)\fad(250,0)}OCEAN RESORT DANANG
-Dialogue: 2,0:00:17.90,0:00:20.50,Small,,0,0,0,,{\pos(540,700)\fad(300,0)}직접 다녀온 여행지, 또 가고 싶은 곳들.\N{\fnPretendard}Follow for more travel inspiration.
+Dialogue: 2,0:00:17.90,0:00:20.50,Small,,0,0,0,,{\pos(540,700)\fad(300,0)}좋아하는 세계가 넓어지는 순간\N{\fnPretendard}Travel to find more to love.
