@@ -7,20 +7,23 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: DDay,Poppins ExtraBold,190,&H00FFFFFF,&H00FFFFFF,&H00B64A6C,&H50000000,0,0,0,0,100,100,4,0,1,10,6,8,60,60,150,1
-Style: Box,Poppins ExtraBold,76,&H00FFFFFF,&H00FFFFFF,&H18B64A6C,&H00000000,0,0,0,0,100,100,1,0,3,18,0,2,60,60,470,1
-Style: Big,Poppins ExtraBold,120,&H00FFFFFF,&H00FFFFFF,&H00B64A6C,&H50000000,0,0,0,0,100,100,2,0,1,9,5,2,60,60,480,1
+Style: Serif,Cormorant Garamond Light SemiBold,118,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,0,-1,0,0,100,100,0,0,1,3,0,2,60,60,470,1
+Style: Kicker,Inter Medium,40,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,0,0,0,0,100,100,9,0,1,2,0,2,60,60,625,1
+Style: DDay,Cormorant Garamond Light SemiBold,210,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,0,-1,0,0,100,100,2,0,1,3,0,8,60,60,150,1
+Style: DSub,Inter Medium,40,&H00FFFFFF,&H00FFFFFF,&HB4000000,&H00000000,0,0,0,0,100,100,12,0,1,2,0,8,60,60,400,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:02.20,DDay,,0,0,0,,{\fscx70\fscy70\t(0,180,\fscx100\fscy100)}D-299
-Dialogue: 0,0:00:00.00,0:00:02.20,Box,,0,0,0,,{\fad(120,0)}until my wedding…\N{\c&H7AE2FF&}and I'm still lazy.
-Dialogue: 0,0:00:02.20,0:00:05.20,Box,,0,0,0,,{\fad(120,0)}A little {\c&H7AE2FF&}hydration{\c&HFFFFFF&} first
-Dialogue: 0,0:00:05.20,0:00:06.20,Big,,0,0,0,,{\fscx60\fscy60\t(0,120,\fscx100\fscy100)\fs100\pos(700,1440)}Pat,
-Dialogue: 0,0:00:06.20,0:00:07.20,Big,,0,0,0,,{\fscx60\fscy60\t(0,120,\fscx100\fscy100)\fs100\pos(700,1440)}Pat, pat,
-Dialogue: 0,0:00:07.20,0:00:08.20,Big,,0,0,0,,{\fscx60\fscy60\t(0,120,\fscx100\fscy100)\fs100\pos(700,1440)}Pat, pat, pat!
-Dialogue: 0,0:00:08.20,0:00:12.17,Box,,0,0,0,,{\fad(120,0)}Time for a {\c&H7AE2FF&}collagen mask
-Dialogue: 0,0:00:12.17,0:00:13.67,Big,,0,0,0,,{\fscx60\fscy60\t(0,120,\fscx100\fscy100)}Mask on!
-Dialogue: 0,0:00:13.67,0:00:16.67,Box,,0,0,0,,{\fad(120,0)}Why do one thing\Nwhen you can do {\c&H7AE2FF&}two?
-Dialogue: 0,0:00:16.67,0:00:18.67,Big,,0,0,0,,{\fscx60\fscy60\t(0,120,\fscx100\fscy100)}I'm done!
-Dialogue: 0,0:00:18.67,0:00:21.67,Box,,0,0,0,,{\fad(120,0)}See you in the next\N{\c&H7AE2FF&}Lazy Bride Diary ♡
+Dialogue: 0,0:00:00.00,0:00:02.20,DDay,,0,0,0,,{\blur8\fad(200,0)}D-299
+Dialogue: 0,0:00:00.00,0:00:02.20,DSub,,0,0,0,,{\blur6\fad(300,0)}UNTIL MY WEDDING
+Dialogue: 0,0:00:00.30,0:00:02.20,Serif,,0,0,0,,{\blur8\fad(250,0)}and I'm still lazy.
+Dialogue: 0,0:00:02.20,0:00:05.20,Kicker,,0,0,0,,{\blur6\fad(200,0)}STEP 01  ·  AESTURA
+Dialogue: 0,0:00:02.20,0:00:05.20,Serif,,0,0,0,,{\blur8\fad(250,0)}a little hydration first
+Dialogue: 0,0:00:05.20,0:00:08.20,Serif,,0,0,0,,{\blur8\an2\pos(700,1450)\fad(150,0)}pat,{\alpha&HFF&\t(1000,1150,\alpha&H00&)} pat,{\alpha&HFF&\t(2000,2150,\alpha&H00&)} pat.
+Dialogue: 0,0:00:08.20,0:00:12.17,Kicker,,0,0,0,,{\blur6\fad(200,0)}STEP 02  ·  ABIB
+Dialogue: 0,0:00:08.20,0:00:12.17,Serif,,0,0,0,,{\blur8\fad(250,0)}collagen mask time
+Dialogue: 0,0:00:12.17,0:00:13.67,Serif,,0,0,0,,{\blur8\fad(150,0)}mask on.
+Dialogue: 0,0:00:13.67,0:00:16.67,Serif,,0,0,0,,{\blur8\fad(250,0)}why do one thing\Nwhen you can do two?
+Dialogue: 0,0:00:16.67,0:00:18.67,Serif,,0,0,0,,{\blur8\fad(150,0)}& done.
+Dialogue: 0,0:00:18.67,0:00:21.67,Kicker,,0,0,0,,{\blur6\fad(200,0)}SEE YOU IN THE NEXT
+Dialogue: 0,0:00:18.67,0:00:21.67,Serif,,0,0,0,,{\blur8\fad(250,0)}Lazy Bride Diary
