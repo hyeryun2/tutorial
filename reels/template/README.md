@@ -8,7 +8,7 @@
 | 영어 | Pretendard Regular 46, 테두리 1.8 |
 | 엔딩 장소명 | Pretendard Bold 150 웜화이트 + 부제 SemiBold 64 코랄 |
 | 시그니처 문구 | 좋아하는 세계가 넓어지는 순간 / Travel to find more to love. |
-| 화면 | 1080x1920, 30fps, 컷 0.6~2.5초, 총 20초 내외 |
+| 화면 | 1080x1920, 30fps, 컷 0.9~2.8초, 총 25초 내외 |
 
 - `travelrian_subtitle_template.ass`: 스타일 + 예시 이벤트. 시간/문구만 바꿔 사용
 - `build_reel.py`: 영상·사진 컷 편집 스크립트 (plan 목록만 수정)
