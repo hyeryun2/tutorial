@@ -7,7 +7,7 @@ W, H = 1080, 1920
 def F(w, s): return ImageFont.truetype(f"{FD}/Pretendard-{w}.otf", s)
 WHITE = (255, 255, 255, 255)
 SOFT = (255, 255, 255, 215)
-WARM = (255, 236, 196, 255)   # soft warm cream accent
+WARM = (217, 163, 154, 255)   # TRAVEL_RIAN Rose #D9A39A
 
 def tw(d, t, f, tr): return sum(d.textlength(c, font=f) + tr for c in t) - tr if t else 0
 
