@@ -1,10 +1,10 @@
 1
 00:00:00,000 --> 00:00:03,000
-You're sick on date day. What should your boyfriend do?
+You're sick on date day. What would you do?
 
 2
 00:00:03,000 --> 00:00:07,000
-Go to the doctor with you, or meet you after your appointment?
+Go to the doctor with your boyfriend, or go alone first and meet him after?
 
 3
 00:00:07,000 --> 00:00:12,000
@@ -27,5 +27,5 @@ The funny thing is, she and her fiancé are on the exact same page.
 Maybe it's not about who's right. It's about finding someone who gets you.
 
 8
-00:00:30,290 --> 00:00:33,890
+00:00:30,290 --> 00:00:34,690
 But seriously... are you A or B?
