@@ -8,3 +8,4 @@
 - 서식 파일: ep01-night-mask/subtitles_EN.ass
 - 오프닝 효과음: assets/sparkle_chime_original.wav (직접 합성한 원본 음원, 저작권 걱정 없음)
 - 한글 병기: Pretendard Medium 50px, 영어 세리프 바로 아래 (subtitles_KR-EN.ass)
+- 썸네일: 리안맹 템플릿 (좌상단 자간 넓은 라벨+밑줄, 좌하단 Playfair Display Italic 큰 문구, 좌하단 라벤더 원 #A68CCA)
