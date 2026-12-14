@@ -264,7 +264,7 @@ def draw_caption(fr, t):
                 L = lay.resize((int(lay.width * sc), int(lay.height * sc)), Image.BILINEAR)
             if k < 1:
                 L = L.copy(); L.putalpha(L.split()[3].point(lambda v: int(v * k)))
-            fr.alpha_composite(L, ((W - L.width) // 2, int((1600 if a < 3 else CAP_Y) - L.height / 2 + (1 - k) * 24)))
+            fr.alpha_composite(L, ((W - L.width) // 2, int((830 if a < 3 else CAP_Y) - L.height / 2 + (1 - k) * 24)))
 
 # ---- info captions ----
 def pill(text, size=42, weight='SemiBold', bg=(0, 0, 0, 120), fg=WHITE, padx=34, pady=20, emoji=None, dot=True):
@@ -412,20 +412,20 @@ def draw_snow(fr, t, k):
 # ---------------- timeline ----------------
 print('building scenes...', flush=True)
 TL = [
-    (0.0, 3.0, Full(5421, fx=0.5, fy=1.0, z0=1.45, z1=1.25), 'cut'),
+    (0.0, 3.0, Full(5466, fx=0.25, fy=0.55, z0=1.12, z1=1.0), 'cut'),
     (3.0, 6.0, Full(5444, fx=0.53, fy=0.5, z0=1.0, z1=1.12), 'fade'),
-    (6.0, 8.0, Full(5427, fx=0.58, fy=0.45, z0=1.04, z1=1.14, pan=(-1, 0)), 'fade'),
-    (8.0, 10.2, Full(5466, fx=0.35, fy=0.6, z0=1.0, z1=1.1), 'flash'),
+    (6.0, 8.0, Full(5422, fx=0.62, fy=0.4, z0=1.04, z1=1.14, pan=(-1, 0)), 'fade'),
+    (8.0, 10.2, Card(5458, box=(0.64, 0.168, 0.93, 0.47), cw=640, radius=30), 'flash'),
     (10.2, 12.0, Card(5455, box=(0.0, 0.26, 0.99, 0.725), cw=1000, radius=30), 'fade'),
     (12.0, 15.0, Polaroids([
-        (5403, None, -5, -90, -40, 0.0),
-        (5438, None, 4, 100, 10, 0.95),
-        (5405, None, -2, -10, 40, 1.9),
-    ], 5421), 'cut'),
+        (5421, (0.34, 0.22, 0.70, 1.0), -5, -90, -40, 0.0),
+        (5436, None, 4, 100, 10, 0.95),
+        (5414, None, -2, -10, 40, 1.9),
+    ], 5424), 'cut'),
     (15.0, 18.0, Full(5358, fx=0.5, fy=0.55, z0=1.0, z1=1.12, pan=(0, -1)), 'flash'),
     (18.0, 21.0, Full(5368, fx=0.5, fy=0.45, z0=1.0, z1=1.1, pan=(1, 0)), 'fade'),
     (21.0, 25.0, Full(5379, fx=0.45, fy=0.5, z0=1.0, z1=1.1, tint='mood'), 'fade'),
-    (25.0, 27.0, Full(5401, fx=0.5, fy=0.42, z0=1.12, z1=1.02), 'cut'),
+    (25.0, 27.0, Full(5424, fx=0.3, fy=0.7, z0=1.0, z1=1.12), 'cut'),
     (27.0, 30.0, Montage([
         Full(5354, fx=0.4, fy=0.45, z0=1.0, z1=1.08),
         Full(5381, fx=0.45, fy=0.45, z0=1.0, z1=1.08),
