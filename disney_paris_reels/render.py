@@ -248,7 +248,7 @@ CAPS = [
     (25.0, 27.0, '살짝 아쉽긴 했지만'),
     (27.0, 30.0, '혼자서도 아주 야무지게 / 놀다 왔답니다'),
     (30.0, 34.0, '올해는 [겨울왕국] 테마구역까지 / 새로 생겼다고 하는데요'),
-    (34.0, 37.0, '다음에 파리에 가면 / 또 가보고 싶어요!'),
+    (34.0, 37.0, '다음엔 [누구랑] 갈까요?'),
 ]
 CAP_LAYERS = [(a, b, text_layer(parse(s))) for a, b, s in CAPS]
 CAP_Y = 1330  # vertical centre of caption block
@@ -460,22 +460,30 @@ def frame_at(t):
     draw_info(fr, t)
     draw_caption(fr, t)
     out = fr.convert('RGB')
-    if t > DUR - 0.35:
-        out = Image.blend(out, Image.new('RGB', (W, H), (0, 0, 0)), (t - (DUR - 0.35)) / 0.35 * 0.9)
-    return out
+    return out  # no fade-out: ends straight into frame one for a seamless Shorts loop
+
+# 30s cut: scene timings are authored on the 37s grid and remapped piecewise-linearly
+OLD_K = [0, 3, 6, 8, 12, 15, 18, 21, 25, 27, 30, 34, 37]
+NEW_K = [0, 2.5, 5, 6.5, 10, 12.5, 15, 17.5, 20.5, 22, 24, 27.5, 30]
+OUT_DUR = NEW_K[-1]
+def remap(tn):
+    for i in range(len(NEW_K) - 1):
+        a, b = NEW_K[i], NEW_K[i + 1]
+        if tn < b or i == len(NEW_K) - 2:
+            return OLD_K[i] + (tn - a) / (b - a) * (OLD_K[i + 1] - OLD_K[i])
 
 if PREVIEW:
     for ts in PREVIEW:
-        frame_at(float(ts)).save(S + f'/prev_{ts}.jpg', quality=85)
+        frame_at(remap(float(ts))).save(S + f'/prev_{ts}.jpg', quality=85)
     sys.exit()
 
-N = int(DUR * FPS)
+N = int(OUT_DUR * FPS)
 p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                       '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-shortest',
                       '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-movflags', '+faststart',
                       '-c:a', 'aac', '-b:a', '128k', OUT], stdin=subprocess.PIPE)
 for i in range(N):
-    p.stdin.write(frame_at(i / FPS).tobytes())
+    p.stdin.write(frame_at(remap(i / FPS)).tobytes())
     if i % 90 == 0: print(f'{i}/{N}', flush=True)
 p.stdin.close(); p.wait()
 print('done', OUT)
