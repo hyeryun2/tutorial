@@ -103,35 +103,40 @@
           "My holy grail.\nI keep repurchasing it.\nGentle, but it takes\neverything off.",
           {
             "name": "Perfect Lip & Eye Makeup Remover",
-            "price": "₩13,500 for 2"
+            "price": "₩13,500 for 2",
+            "usd": "≈ $9"
           }
         ],
         [
           "MISSHA eyeshadows\nnever miss.\nThe colors are\nalways gorgeous.",
           {
             "name": "Triple Shadow",
-            "price": "₩5,600 + 1 FREE"
+            "price": "₩5,600 + 1 FREE",
+            "usd": "≈ $4"
           }
         ],
         [
           "This one?\nNo real reason.\nIt was just so cheap…",
           {
             "name": "Perfect Eyebrow Styler",
-            "price": "₩3,500"
+            "price": "₩3,500",
+            "usd": "≈ $2"
           }
         ],
         [
           "I've tried so many cushions,\nbut few are as good\nas MISSHA.",
           {
             "name": "Radiance Perfect-Fit Cushion",
-            "price": "₩11,000"
+            "price": "₩11,000",
+            "usd": "≈ $8"
           }
         ],
         [
           "Such a famous bestseller,\nI finally got one too.",
           {
             "name": "Glow Skin Balm 50ml",
-            "price": "₩24,000"
+            "price": "₩24,000",
+            "usd": "≈ $17"
           }
         ],
         [

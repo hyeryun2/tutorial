@@ -122,13 +122,20 @@ def sub_png(i, text, tag):
                  d.textlength(brand, font=fb), d.textlength(en, font=fen) if en else 0) + 80
         cx, top, fb_w = SAFE_CX, TAG_TOP, FONTS[LANG]["fake_bold"]
         extra = 58 if en else 0
-        d.rectangle((cx - bw / 2, top, cx + bw / 2, top + 250 + extra), fill=PINK + (255,))
+        usd = tag.get("usd")             # optional small converted price under the won price
+        fu = ImageFont.truetype(EN_SECOND, 40)
+        if usd:
+            bw = max(bw, d.textlength(usd, font=fu) + 80)
+        low = 50 if usd else 0
+        d.rectangle((cx - bw / 2, top, cx + bw / 2, top + 250 + extra + low), fill=PINK + (255,))
         d.text((cx, top + 46), brand, font=fb, fill=WHITE, anchor="mm")
         d.line((cx - 60, top + 78, cx + 60, top + 78), fill=WHITE, width=3)
         d.text((cx, top + 112), tag["name"], font=fn, fill=WHITE, anchor="mm", stroke_width=fb_w, stroke_fill=WHITE)
         if en:
             d.text((cx, top + 162), en, font=fen, fill=WHITE, anchor="mm")
         d.text((cx, top + 190 + extra), tag["price"], font=fp, fill=WHITE, anchor="mm", stroke_width=fb_w, stroke_fill=WHITE)
+        if usd:
+            d.text((cx, top + 262 + extra), usd, font=fu, fill=WHITE, anchor="mm")
     p = f"{WORK}/s{i:02d}_{LANG}.png"; im.save(p); return p
 
 
