@@ -55,7 +55,7 @@ Feedback rules:
 | Hook title | Inter Black 104, white, black stroke 10, centred y=300 — e.g. "MY MISSHA HAUL" (brand name in it) |
 | Hook price | Inter Black 150, white in **square** pink box `#FF4F8B` (255,79,139), y=470 — "₩57,600?!" |
 | Hook sub | Inter ExtraBold 62, stroke 7, y=640 — "(that's about $40)" (approximate, say so) |
-| Price box | **square** (no rounded corners) pink `#FF4F8B`, top y=230, h=250, centred x=495: line 1 letter-spaced brand `M I S S H A` (Black 40) + short white rule, line 2 product name (ExtraBold 46), line 3 price (Black 84). Freebie with a purchase: "₩5,600 + 1 FREE"; gift item: "FREE GIFT" |
+| Price box | **square** (no rounded corners) pink `#FF4F8B`, top y=230, h=250, centred x=495: line 1 letter-spaced brand `M I S S H A` (Black 40) + short white rule, line 2 product name (ExtraBold 46), line 3 price (Black 84). Freebie with a purchase: "₩5,600 + 1 FREE"; gift item: "FREE GIFT". **English version: add `"usd": "≈ $17"` (small line under the won price; round so the parts add up to the hook total)**. Korean/Chinese name boxes can add `"name_en"`. |
 | Subtitles | Inter ExtraBold 56 (zh: Noto Sans CJK SC Bold 64), white, black stroke 8, centred x=495, block centred y=1220, max width 780 px, line step 80. Break lines by hand — no single orphan word on the last line |
 | Safe zone | keep all text inside x 90–900 and y < ~1480: the right ~160 px (like/comment buttons) and the bottom ~440 px (account/caption) are covered on Reels/Shorts/XHS |
 | Audio | original sound, `highpass=60, loudnorm I=-18` — no music baked in (user picks in-app) |
