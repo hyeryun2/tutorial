@@ -3,7 +3,7 @@ small red bar + letter-spaced label, big left-aligned bold title (last line bigg
 
 Usage:
     python3 -I thumbnail_travel.py photo.jpg out.jpg --lang koen --label "RIAN MAENG" \
-        --title "20년째 쓰는|K-뷰티 브랜드|57,600원" --sub "My MISSHA haul|for about \$40" [--shift 0.5]
+        --title "20년째 쓰는|K-뷰티 브랜드" --sub "My MISSHA haul|for about \$40" [--shift 0.5]
 
 '|' separates lines. --lang picks fonts: koen (Korean title, English sub), en, zh.
 """
