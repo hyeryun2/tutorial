@@ -122,7 +122,7 @@ def sub_png(i, text, tag):
                  d.textlength(brand, font=fb), d.textlength(en, font=fen) if en else 0) + 80
         cx, top, fb_w = SAFE_CX, TAG_TOP, FONTS[LANG]["fake_bold"]
         extra = 58 if en else 0
-        usd = tag.get("usd")             # optional small converted price under the won price
+        usd = tag.get("usd") or tag.get("conv")   # optional small converted price (≈ $17 / ≈ ¥121)
         fu = ImageFont.truetype(EN_SECOND, 40)
         if usd:
             bw = max(bw, d.textlength(usd, font=fu) + 80)
