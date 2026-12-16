@@ -156,7 +156,7 @@ class Polaroids:
             im = grade(load(n, box))
             pw = 640
             ph = int(im.height * pw / im.width)
-            if ph > 900: ph = 900; pw = int(im.width * 900 / im.height)
+            if ph > 820: ph = 820; pw = int(im.width * 820 / im.height)
             ph_im = im.resize((pw, ph), Image.LANCZOS).filter(ImageFilter.UnsharpMask(2, 50, 2))
             b = 26
             fr = Image.new('RGBA', (pw + b * 2, ph + b * 2 + 70), (250, 249, 246, 255))
@@ -418,9 +418,9 @@ TL = [
     (8.0, 10.2, Full('u5', fx=0.52, fy=0.5, z0=1.0, z1=1.08), 'flash'),
     (10.2, 12.0, Card('u6', cw=900, radius=30), 'fade'),
     (12.0, 15.0, Polaroids([
-        ('u4', (0.62, 0.31, 1.0, 0.70), -5, -90, -40, 0.0),
-        ('u2', (0.60, 0.22, 1.0, 0.62), 4, 100, 10, 0.95),
-        ('u6', (0.088, 0.66, 0.402, 0.922), -2, -10, 40, 1.9),
+        ('u4', None, -5, -110, -60, 0.0),
+        ('u2', None, 4, 110, -20, 0.95),
+        ('u6', (0.092, 0.738, 0.405, 0.932), -3, 0, 40, 1.9),
     ], 5424), 'cut'),
     (15.0, 18.0, Full(5358, fx=0.5, fy=0.55, z0=1.0, z1=1.12, pan=(0, -1)), 'flash'),
     (18.0, 21.0, Full(5368, fx=0.5, fy=0.45, z0=1.0, z1=1.1, pan=(1, 0)), 'fade'),
