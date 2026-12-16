@@ -113,17 +113,22 @@ def sub_png(i, text, tag):
         y0 = SUB_CY - (len(lines) - 1) * 40
         for k, ln in enumerate(lines):
             outlined(d, (SAFE_CX, y0 + k * 80), ln, f)
-    if tag:  # square pink box: spaced brand / product name / big price
+    if tag:  # square pink box: spaced brand / product name [/ English name] / big price
         fb, fn, fp = font("black", 40), font("bold", 46), font("black", 84)
+        fen = ImageFont.truetype(EN_SECOND, 32)
+        en = tag.get("name_en")          # optional English name under a Korean/Chinese name
         brand = " ".join(BRAND.upper())
         bw = max(d.textlength(tag["name"], font=fn), d.textlength(tag["price"], font=fp),
-                 d.textlength(brand, font=fb)) + 80
+                 d.textlength(brand, font=fb), d.textlength(en, font=fen) if en else 0) + 80
         cx, top, fb_w = SAFE_CX, TAG_TOP, FONTS[LANG]["fake_bold"]
-        d.rectangle((cx - bw / 2, top, cx + bw / 2, top + 250), fill=PINK + (255,))
+        extra = 58 if en else 0
+        d.rectangle((cx - bw / 2, top, cx + bw / 2, top + 250 + extra), fill=PINK + (255,))
         d.text((cx, top + 46), brand, font=fb, fill=WHITE, anchor="mm")
         d.line((cx - 60, top + 78, cx + 60, top + 78), fill=WHITE, width=3)
         d.text((cx, top + 112), tag["name"], font=fn, fill=WHITE, anchor="mm", stroke_width=fb_w, stroke_fill=WHITE)
-        d.text((cx, top + 190), tag["price"], font=fp, fill=WHITE, anchor="mm", stroke_width=fb_w, stroke_fill=WHITE)
+        if en:
+            d.text((cx, top + 162), en, font=fen, fill=WHITE, anchor="mm")
+        d.text((cx, top + 190 + extra), tag["price"], font=fp, fill=WHITE, anchor="mm", stroke_width=fb_w, stroke_fill=WHITE)
     p = f"{WORK}/s{i:02d}_{LANG}.png"; im.save(p); return p
 
 

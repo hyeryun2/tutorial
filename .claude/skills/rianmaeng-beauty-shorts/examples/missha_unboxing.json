@@ -229,42 +229,48 @@
           "꾸준히 재구매하는 제 인생템\n순하면서도 화장은\n깔끔하게 지워져요||My holy grail. I keep repurchasing it.\nGentle, but it takes everything off.",
           {
             "name": "퍼펙트 립앤아이 리무버",
-            "price": "₩13,500 / 2개"
+            "price": "₩13,500 / 2개",
+            "name_en": "Perfect Lip & Eye Makeup Remover"
           }
         ],
         [
           "미샤는 역시 섀도우 맛집\n컬러가 언제 봐도 예뻐요||MISSHA eyeshadows never miss.\nThe colors are always gorgeous.",
           {
             "name": "트리플 섀도우",
-            "price": "₩5,600 + 1개 증정"
+            "price": "₩5,600 + 1개 증정",
+            "name_en": "Triple Shadow"
           }
         ],
         [
           "이건 별다른 이유 없어요\n그냥 가격이 너무 착해서…||This one? No real reason.\nIt was just so cheap…",
           {
             "name": "퍼펙트 아이브로우 스타일러",
-            "price": "₩3,500"
+            "price": "₩3,500",
+            "name_en": "Perfect Eyebrow Styler"
           }
         ],
         [
           "쿠션을 정말 많이 써봤지만\n미샤만큼 만족스러운\n제품은 드물었어요||I've tried so many cushions,\nbut few are as good as MISSHA.",
           {
             "name": "래디언스 퍼펙트핏 쿠션",
-            "price": "₩11,000"
+            "price": "₩11,000",
+            "name_en": "Radiance Perfect-Fit Cushion"
           }
         ],
         [
           "워낙 유명한 베스트셀러라\n저도 드디어 데려왔어요||It's such a famous bestseller,\nI finally got one too.",
           {
             "name": "글로우 스킨밤 50ml",
-            "price": "₩24,000"
+            "price": "₩24,000",
+            "name_en": "Glow Skin Balm 50ml"
           }
         ],
         [
           "세일 가격에 득템하고\n증정품까지 한가득!||Got it all on sale,\nplus a ton of freebies!",
           {
             "name": "글로우 스킨밤 20ml",
-            "price": "증정품"
+            "price": "증정품",
+            "name_en": "Glow Skin Balm 20ml"
           }
         ],
         [
