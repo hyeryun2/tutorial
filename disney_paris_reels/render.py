@@ -461,7 +461,7 @@ def frame_at(t):
 
 # 30s cut: scene timings are authored on the 37s grid and remapped piecewise-linearly
 OLD_K = [0, 3, 6, 8, 12, 15, 18, 21, 25, 27, 30, 34, 37]
-NEW_K = [0, 2.5, 5, 6.5, 10, 12.5, 15, 17.5, 20.5, 22, 24, 27.5, 30]
+NEW_K = [0, 2, 3.8, 5.1, 7.9, 10.1, 11.9, 13.7, 16.1, 17.4, 19.2, 21.7, 24.0]
 OUT_DUR = NEW_K[-1]
 def remap(tn):
     for i in range(len(NEW_K) - 1):
