@@ -22,7 +22,11 @@ FONTS = {
     # apt-get install -y fonts-noto-cjk ; face index 2 = Simplified Chinese
     "zh": {"black": "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
            "bold": "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc", "index": 2, "fake_bold": 0},
+    # Korean + English bilingual: Korean lines (face index 1 = KR) with smaller English below
+    "koen": {"black": "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
+             "bold": "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc", "index": 1, "fake_bold": 0},
 }
+EN_SECOND = "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"   # English line under Korean
 ZH_FALLBACK = "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"   # single weight -> fake bold
 
 
@@ -65,7 +69,7 @@ def wrap(d, text, f):
     """Explicit \\n always wins. English also wraps on spaces at SUB_MAXW; Chinese relies on \\n only."""
     lines = []
     for para in text.split("\n"):
-        if LANG == "zh":
+        if LANG in ("zh", "koen"):
             lines.append(para); continue
         cur = ""
         for w in para.split():
@@ -80,11 +84,32 @@ def wrap(d, text, f):
 
 def sub_png(i, text, tag):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    f = font("bold", 64 if LANG == "zh" else 56)
-    lines = wrap(d, text, f)
-    y0 = SUB_CY - (len(lines) - 1) * 40
-    for k, ln in enumerate(lines):
-        outlined(d, (SAFE_CX, y0 + k * 80), ln, f)
+    f = font("bold", {"zh": 64, "koen": 58}.get(LANG, 56))
+    if "||" in text:  # bilingual: "primary lines||secondary (English) lines"
+        prim, sec = text.split("||", 1)
+        fe = ImageFont.truetype(EN_SECOND, 40)
+        pl, sl = prim.split("\n"), []
+        for para in sec.split("\n"):
+            cur = ""
+            for w in para.split():
+                nxt = (cur + " " + w).strip()
+                if d.textlength(nxt, font=fe) > SUB_MAXW and cur:
+                    sl.append(cur); cur = w
+                else:
+                    cur = nxt
+            sl.append(cur)
+        h = len(pl) * 78 + 18 + len(sl) * 54
+        y = SUB_CY - h / 2 + 39
+        for ln in pl:
+            outlined(d, (SAFE_CX, y), ln, f); y += 78
+        y += 18 - 39 + 27
+        for ln in sl:
+            outlined(d, (SAFE_CX, y), ln, fe, 6); y += 54
+    else:
+        lines = wrap(d, text, f)
+        y0 = SUB_CY - (len(lines) - 1) * 40
+        for k, ln in enumerate(lines):
+            outlined(d, (SAFE_CX, y0 + k * 80), ln, f)
     if tag:  # square pink box: spaced brand / product name / big price
         fb, fn, fp = font("black", 40), font("bold", 46), font("black", 84)
         brand = " ".join(BRAND.upper())

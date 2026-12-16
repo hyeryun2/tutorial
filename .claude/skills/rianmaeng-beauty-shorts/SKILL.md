@@ -73,6 +73,12 @@ Overlay timing comes from the real cut durations, so subtitles stay in sync with
 Verify by sampling frames (`select='eq(n\,150)+…',tile=…`) and, once, draw red boxes over the
 UI zones (`drawbox=x=920:y=850:w=160:h=800`, `drawbox=x=0:y=1480:w=1080:h=440`) to check nothing overlaps.
 
+### Korean + English (한영) version
+`--lang koen`: each subtitle is `"한국어 줄\n한국어 줄||English sentence"` — Korean in Noto Sans CJK KR
+Bold 58 (face index 1), English below in Inter ExtraBold 40 (auto-wrapped to 780 px). Price boxes
+use Korean product names ("퍼펙트 립앤아이 리무버", "₩13,500 / 2개", "+ 1개 증정", "증정품");
+hook = "이거 다 합쳐서" / "₩57,600?!" / "MY MISSHA HAUL (about $40)".
+
 ### Chinese / Xiaohongshu version
 - Simplified Chinese, natural XHS tone; brand as 谜尚 in the hook, MISSHA elsewhere.
 - Prices stay ₩ with approx ¥ in the hook ("约¥290"); product names translated by meaning
