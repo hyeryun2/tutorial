@@ -90,52 +90,52 @@
   "text": {
     "en": {
       "hook": {
-        "title": "MY MISSHA HAUL",
+        "title": "20 YEARS, SAME K-BEAUTY BRAND",
         "price": "₩57,600?!",
-        "sub": "(that's about $40)"
+        "sub": "My MISSHA Haul · About $40"
       },
       "body": [
         [
-          "20 years with the same\nK-beauty brand.\nHere's what I bought\nthis time.",
+          "Same K-beauty brand\nfor 20 years,\never since middle school.\nHere's what I got this time.",
           null
         ],
         [
-          "This makeup remover\nis my holy grail.\nGentle, but it takes\neverything off.",
+          "My holy grail.\nI keep repurchasing it.\nGentle, but it takes\neverything off.",
           {
             "name": "Perfect Lip & Eye Makeup Remover",
             "price": "₩13,500 for 2"
           }
         ],
         [
-          "Their eyeshadows?\nAlways gorgeous.",
+          "MISSHA eyeshadows\nnever miss.\nThe colors are\nalways gorgeous.",
           {
             "name": "Triple Shadow",
             "price": "₩5,600 + 1 FREE"
           }
         ],
         [
-          "And this brow pencil?\nNo reason.\nIt was just cheap.",
+          "This one?\nNo real reason.\nIt was just so cheap…",
           {
             "name": "Perfect Eyebrow Styler",
             "price": "₩3,500"
           }
         ],
         [
-          "I've tried so many cushions,\nbut very few beat MISSHA\nfor me.",
+          "I've tried so many cushions,\nbut few are as good\nas MISSHA.",
           {
             "name": "Radiance Perfect-Fit Cushion",
             "price": "₩11,000"
           }
         ],
         [
-          "And this bestselling\nGlow Skin Balm?\nI'm finally giving it a try.",
+          "Such a famous bestseller,\nI finally got one too.",
           {
             "name": "Glow Skin Balm 50ml",
             "price": "₩24,000"
           }
         ],
         [
-          "Everything was on sale,\nand look at all\nthese freebies!",
+          "Got it all on sale,\nplus a ton of freebies!",
           {
             "name": "Glow Skin Balm 20ml",
             "price": "FREE GIFT"
