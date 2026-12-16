@@ -113,9 +113,11 @@ Natural photo, **no colour wash**; small red bar + letter-spaced label, big crea
 if products are under the text area, `--drop N` pushes the photo down and mirror-extends the top.
 
 ```
-python3 -I scripts/thumbnail_travel.py flatlay.jpg cover_koen.jpg --top 200 --drop 340 --shade 90 \
+# chosen for MISSHA: overhead open-box photo, text block bottom-left on plain cardboard
+python3 -I scripts/thumbnail_travel.py box_overhead.jpg cover_koen.jpg --top 1130 --shade 130 --label "RIAN MAENG" \
   --lang koen --title "20년째 쓰는|K-뷰티 브랜드|57,600원" --sub "My MISSHA haul · About \$40"
 # --lang en : --title "20 years,|same K-beauty brand|\$40 haul" --sub "Everything I got from MISSHA · ₩57,600"
 # --lang zh : --title "用了20年的|韩妆品牌|约¥290" --sub "这一堆谜尚只要₩57,600"
 ```
-Label default `BEAUTY_RIAN` (travel videos: `TRAVEL_RIAN`).
+Beauty label: `RIAN MAENG` (user's choice; travel videos use `TRAVEL_RIAN`). Keep text out of the bottom ~360px.
+Alt layout: plain wall above products -> `--top 200 --drop 340 --shade 90`.

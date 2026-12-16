@@ -23,7 +23,7 @@ INTER = "/usr/share/fonts/opentype/inter/"
 ap = argparse.ArgumentParser()
 ap.add_argument("src"); ap.add_argument("out")
 ap.add_argument("--lang", default="koen", choices=["koen", "en", "zh"])
-ap.add_argument("--label", default="BEAUTY_RIAN")
+ap.add_argument("--label", default="RIAN MAENG")
 ap.add_argument("--title", required=True); ap.add_argument("--sub", default="")
 ap.add_argument("--shift", type=float, default=0.5, help="vertical crop position 0..1")
 ap.add_argument("--top", type=int, default=TOP, help="y of the red bar (text block start)")
