@@ -89,7 +89,7 @@ def sub_png(i, text, tag):
         prim, sec = text.split("||", 1)
         fe = ImageFont.truetype(EN_SECOND, 40)
         pl, sl = prim.split("\n"), []
-        for para in sec.split("\n"):
+        for para in sec.split("\n"):   # hand breaks win; auto-wrap only a line that is too wide
             cur = ""
             for w in para.split():
                 nxt = (cur + " " + w).strip()
@@ -98,6 +98,9 @@ def sub_png(i, text, tag):
                 else:
                     cur = nxt
             sl.append(cur)
+        for ln, ff in [(x, f) for x in pl] + [(x, fe) for x in sl]:
+            if d.textlength(ln, font=ff) > SUB_MAXW:
+                print(f"WARNING clip {i}: line too wide ({d.textlength(ln, font=ff):.0f}px): {ln}")
         h = len(pl) * 78 + 18 + len(sl) * 54
         y = SUB_CY - h / 2 + 39
         for ln in pl:
@@ -126,14 +129,18 @@ def sub_png(i, text, tag):
 
 def hook_png(h):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    outlined(d, (W // 2, 300), h["title"], font("black", 104), 10)
-    fp = font("black", 150)
+    def fit(kind, size, text, maxw=960):   # shrink long (e.g. Korean) hook lines to fit
+        while size > 40 and d.textlength(text, font=font(kind, size)) > maxw:
+            size -= 4
+        return font(kind, size)
+    outlined(d, (W // 2, 300), h["title"], fit("black", 104, h["title"]), 10)
+    fp = fit("black", 150, h["price"], 880)
     bb = d.textbbox((0, 0), h["price"], font=fp); tw, th = bb[2] - bb[0], bb[3] - bb[1]
     d.rectangle((W / 2 - tw / 2 - 40, 470 - th / 2 - 36, W / 2 + tw / 2 + 40, 470 + th / 2 + 40), fill=PINK + (255,))
     d.text((W // 2, 470), h["price"], font=fp, fill=WHITE, anchor="mm",
            stroke_width=FONTS[LANG]["fake_bold"], stroke_fill=WHITE)
     if h.get("sub"):
-        outlined(d, (W // 2, 640), h["sub"], font("bold", 62), 7)
+        outlined(d, (W // 2, 640), h["sub"], fit("bold", 62, h["sub"]), 7)
     p = f"{WORK}/hook_{LANG}.png"; im.save(p); return p
 
 

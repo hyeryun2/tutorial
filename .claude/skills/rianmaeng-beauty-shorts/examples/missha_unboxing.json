@@ -216,63 +216,63 @@
     },
     "koen": {
       "hook": {
-        "title": "이거 다 합쳐서",
-        "price": "₩57,600?!",
-        "sub": "MY MISSHA HAUL (about $40)"
+        "title": "20년째 쓰는 K-뷰티 브랜드",
+        "price": "이게 다 57,600원?!",
+        "sub": "My MISSHA Haul · About $40"
       },
       "body": [
         [
-          "같은 K-뷰티 브랜드만 20년째\n이번에 산 것들 보여줄게요||20 years with the same K-beauty brand. Here's what I bought this time.",
+          "중학생 때부터 20년째\n쓰고 있는 브랜드\n이번에 구매한 것들\n보여드릴게요||Same K-beauty brand for 20 years,\never since middle school.\nHere's what I got this time.",
           null
         ],
         [
-          "이 리무버는 제 인생템이에요\n순한데 화장이 싹 지워져요||This makeup remover is my holy grail. Gentle, but it takes everything off.",
+          "꾸준히 재구매하는 제 인생템\n순하면서도 화장은\n깔끔하게 지워져요||My holy grail. I keep repurchasing it.\nGentle, but it takes everything off.",
           {
             "name": "퍼펙트 립앤아이 리무버",
             "price": "₩13,500 / 2개"
           }
         ],
         [
-          "여기 아이섀도우는?\n언제 봐도 예뻐요||Their eyeshadows? Always gorgeous.",
+          "미샤는 역시 섀도우 맛집\n컬러가 언제 봐도 예뻐요||MISSHA eyeshadows never miss.\nThe colors are always gorgeous.",
           {
             "name": "트리플 섀도우",
             "price": "₩5,600 + 1개 증정"
           }
         ],
         [
-          "이 브로우 펜슬은? 이유 없어요\n그냥 싸서 샀어요||And this brow pencil? No reason. It was just cheap.",
+          "이건 별다른 이유 없어요\n그냥 가격이 너무 착해서…||This one? No real reason.\nIt was just so cheap…",
           {
             "name": "퍼펙트 아이브로우 스타일러",
             "price": "₩3,500"
           }
         ],
         [
-          "쿠션 정말 많이 써봤는데\n미샤 이기는 건 거의 없었어요||I've tried so many cushions, but very few beat MISSHA for me.",
+          "쿠션을 정말 많이 써봤지만\n미샤만큼 만족스러운\n제품은 드물었어요||I've tried so many cushions,\nbut few are as good as MISSHA.",
           {
             "name": "래디언스 퍼펙트핏 쿠션",
             "price": "₩11,000"
           }
         ],
         [
-          "베스트셀러 글로우 스킨밤?\n드디어 써봐요||And this bestselling Glow Skin Balm? I'm finally giving it a try.",
+          "워낙 유명한 베스트셀러라\n저도 드디어 데려왔어요||It's such a famous bestseller,\nI finally got one too.",
           {
             "name": "글로우 스킨밤 50ml",
             "price": "₩24,000"
           }
         ],
         [
-          "전부 세일이었고\n증정품도 이렇게 많아요!||Everything was on sale, and look at all these freebies!",
+          "세일 가격에 득템하고\n증정품까지 한가득!||Got it all on sale,\nplus a ton of freebies!",
           {
             "name": "글로우 스킨밤 20ml",
             "price": "증정품"
           }
         ],
         [
-          "뭐부터 리뷰할까요?||Which one should I review first?",
+          "어떤 제품부터\n리뷰해 볼까요?||Which one should I review first?",
           null
         ],
         [
-          "뭐부터 리뷰할까요?||Which one should I review first?",
+          "어떤 제품부터\n리뷰해 볼까요?||Which one should I review first?",
           null
         ]
       ]
