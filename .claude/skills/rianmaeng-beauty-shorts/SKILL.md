@@ -105,3 +105,17 @@ python3 -I scripts/thumbnail.py box_overhead.jpg cover.jpg --label "K-BEAUTY" --
 
 Send the MP4 with SendUserFile, list scene-by-scene what's on screen, state uncertain bits with
 a confidence % (user preference), and note the >10 MB Drive limit.
+
+## Travel_rian-style cover (alternative to the purple cover)
+
+Natural photo, **no colour wash**; small red bar + letter-spaced label, big cream left-aligned bold title
+(last line ~1.18x, e.g. the price), one light subtitle line. Text sits on plain background (wall/sky) —
+if products are under the text area, `--drop N` pushes the photo down and mirror-extends the top.
+
+```
+python3 -I scripts/thumbnail_travel.py flatlay.jpg cover_koen.jpg --top 200 --drop 340 --shade 90 \
+  --lang koen --title "20년째 쓰는|K-뷰티 브랜드|57,600원" --sub "My MISSHA haul · About \$40"
+# --lang en : --title "20 years,|same K-beauty brand|\$40 haul" --sub "Everything I got from MISSHA · ₩57,600"
+# --lang zh : --title "用了20年的|韩妆品牌|约¥290" --sub "这一堆谜尚只要₩57,600"
+```
+Label default `BEAUTY_RIAN` (travel videos: `TRAVEL_RIAN`).
