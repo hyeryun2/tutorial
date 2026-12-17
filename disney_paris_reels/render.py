@@ -2,7 +2,8 @@ import math, random, subprocess, sys
 from PIL import Image, ImageOps, ImageFilter, ImageDraw, ImageFont, ImageEnhance, ImageChops
 
 S = '/tmp/claude-0/s/301121844829/scratchpad'
-PH = S + '/photos/'
+import os
+PH = S + ('/photos_bi/' if os.environ.get('BI') == '1' else '/photos/')  # bilingual cut: bystanders blurred
 FD = S + '/fonts/'
 OUT = sys.argv[1] if len(sys.argv) > 1 else S + '/out.mp4'
 PREVIEW = sys.argv[2:] if len(sys.argv) > 2 else None  # list of times for stills
