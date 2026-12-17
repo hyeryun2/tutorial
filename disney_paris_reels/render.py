@@ -9,6 +9,8 @@ PREVIEW = sys.argv[2:] if len(sys.argv) > 2 else None  # list of times for still
 
 W, H, FPS = 1080, 1920, 30
 DUR = 37.0
+import os
+BI = os.environ.get('BI') == '1'  # Korean + English captions
 RED = (232, 32, 42)
 WHITE = (255, 255, 255)
 
@@ -250,7 +252,32 @@ CAPS = [
     (30.0, 34.0, '올해는 [겨울왕국] 테마구역까지 / 새로 생겼다고 하는데요'),
     (34.0, 37.0, '다음에 파리에 가면 / [또] 가고 싶어요'),
 ]
-CAP_LAYERS = [(a, b, text_layer(parse(s))) for a, b, s in CAPS]
+EN = [
+    'Ever been to Disneyland [alone]?',
+    'I went to Disneyland Paris / all by myself',
+    'And maybe because I was solo,',
+    'the cast members looked after me / even more',
+    'They even took photos for me',
+    'With the [Single Rider] line,',
+    'I waited way less / for the rides',
+    'Sure, having no one / to share the fun with',
+    'was a little sad, but',
+    'I still had the best day / on my own',
+    'And this year, a new [Frozen] land / just opened',
+    "Next time I'm in Paris, / I'd love to go [again]",
+]
+def bi_layer(kr, en):
+    K = text_layer(parse(kr), size=64)
+    E = text_layer(parse(en), size=42, weight='SemiBold', gap=8, stroke=2)
+    w = max(K.width, E.width); h = K.height + E.height - 72
+    L = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    L.alpha_composite(K, ((w - K.width) // 2, 0))
+    L.alpha_composite(E, ((w - E.width) // 2, K.height - 72))
+    return L
+if BI:
+    CAP_LAYERS = [(a, b, bi_layer(s, e)) for (a, b, s), e in zip(CAPS, EN)]
+else:
+    CAP_LAYERS = [(a, b, text_layer(parse(s))) for a, b, s in CAPS]
 CAP_Y = 1330  # vertical centre of caption block
 
 def draw_caption(fr, t):
@@ -293,7 +320,7 @@ def pill(text, size=42, weight='SemiBold', bg=(0, 0, 0, 120), fg=WHITE, padx=34,
     return sh
 
 def single_rider_block():
-    lay = Image.new('RGBA', (1000, 360), (0, 0, 0, 0))
+    lay = Image.new('RGBA', (1000, 400), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
     f1 = font('Black', 104)
     # letter-spaced title
@@ -306,7 +333,11 @@ def single_rider_block():
     f2 = font('SemiBold', 42)
     d.text((44 + 2, 202 + 3), '빈 좌석에 1인씩 탑승하는 대기줄', font=f2, fill=(0, 0, 0, 170), stroke_width=3, stroke_fill=(0, 0, 0, 170))
     d.text((44, 202), '빈 좌석에 1인씩 탑승하는 대기줄', font=f2, fill=WHITE, stroke_width=2, stroke_fill=(15, 15, 15, 220))
-    sh = lay.copy().filter(ImageFilter.GaussianBlur(3))
+    if BI:
+        f3 = font('Medium', 32)
+        tx = 'Solo riders fill the empty seats'
+        d.text((44 + 2, 262 + 3), tx, font=f3, fill=(0, 0, 0, 170), stroke_width=3, stroke_fill=(0, 0, 0, 170))
+        d.text((44, 262), tx, font=f3, fill=WHITE, stroke_width=2, stroke_fill=(15, 15, 15, 220))
     return lay
 
 def badge(text, size=48):
@@ -341,8 +372,9 @@ def frozen_block():
     return glow
 
 INFO_CAST = pill('혼자 여행객도 챙겨주는 캐스트', emoji=FD + 'emoji_1f979.png')
+INFO_CAST_EN = pill('Cast members who care for solo travelers', size=30, weight='Medium', padx=26, pady=12, dot=False)
 INFO_SR = single_rider_block()
-INFO_SAVE = badge('대기시간 절약!')
+INFO_SAVE = badge('대기시간 절약! · Less waiting' if BI else '대기시간 절약!')
 INFO_FROZEN = frozen_block()
 INFO_OPEN = badge('2026.03.29 OPEN', size=46)
 LOC = pill('DISNEYLAND PARIS', size=34, weight='Bold', bg=(255, 255, 255, 225), fg=(20, 20, 20), padx=26, pady=14)
@@ -369,6 +401,9 @@ def draw_info(fr, t):
         k = ease_out((t - 8.2) / 0.35) * (1 - ease_out((t - 11.75) / 0.25))
         L = fade_in(INFO_CAST, k)
         if L: comp(fr, L, 40 - (1 - k) * 80, TOP)
+        if BI:
+            L = fade_in(INFO_CAST_EN, k)
+            if L: comp(fr, L, 40 - (1 - k) * 80, TOP + 105)
     # single rider
     if 15.15 <= t < 21.0:
         k = ease_out((t - 15.15) / 0.35) * (1 - ease_out((t - 20.75) / 0.25))
@@ -381,7 +416,7 @@ def draw_info(fr, t):
             if sc > 0.05:
                 B = INFO_SAVE.resize((max(1, int(INFO_SAVE.width * sc)), max(1, int(INFO_SAVE.height * sc))), Image.BILINEAR)
                 B = fade_in(B, kk)
-                if B: comp(fr, B, 34 + (INFO_SAVE.width - B.width) / 2, TOP + 275 + (INFO_SAVE.height - B.height) / 2)
+                if B: comp(fr, B, 34 + (INFO_SAVE.width - B.width) / 2, TOP + (320 if BI else 275) + (INFO_SAVE.height - B.height) / 2)
     # frozen
     if 30.15 <= t < 34.0:
         k = ease_out((t - 30.15) / 0.45) * (1 - ease_out((t - 33.75) / 0.25))
