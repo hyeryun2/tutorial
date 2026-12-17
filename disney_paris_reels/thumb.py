@@ -9,6 +9,7 @@ iw,ih=im.size
 if iw/ih > W/H:
     cw=int(ih*W/H); x0=int((iw-cw)*fx); im=im.crop((x0,0,x0+cw,ih))
 im=im.resize((W,H),Image.LANCZOS)
+if len(sys.argv) > 4: im=Image.open(sys.argv[4]).convert('RGB')  # pre-cropped, bystanders blurred
 im=ImageEnhance.Color(im).enhance(1.1); im=ImageEnhance.Contrast(im).enhance(1.05)
 fr=im.convert('RGBA')
 # subtle left-top shade so cream text reads on bright sky
