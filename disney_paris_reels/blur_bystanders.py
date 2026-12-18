@@ -1,7 +1,7 @@
 import numpy as np, os, shutil
 from PIL import Image, ImageOps, ImageFilter, ImageDraw
 KEEP = {  # detection ids that are the traveller herself, characters, or her own hand
- '5466':[0,3,9], '5444':[5], 'u1':[3,4], 'u5':[0,1,2,3], 'u4':[0,5], 'u2':[1,12], '5424':[], '5358':[],
+ '5466':[0,3,9], '5444':[5], 'u1':[3,4], 'u5':[0,1,2,3], 'u4':[0,5], 'u2':[1,12], '5424':[1], '5358':[],
  '5368':[3], '5379':[], 'u9':[2,6,8], 'u8':[4,5,6], '5506':[3,5,6,7,8], '5493':[3],
 }
 EXTRA = {'u9': [(300, 440, 408, 760), (0, 640, 270, 810)]}  # missed bystanders, pixel boxes
