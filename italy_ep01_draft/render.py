@@ -22,6 +22,7 @@ IVORY = (247, 243, 234)   # #F7F3EA
 GREEN = (35, 61, 51)      # #233D33
 NAVY = (36, 60, 88)       # #243C58
 RED = (170, 52, 56)       # #AA3438
+HLC = (222, 60, 64)       # keyword text: brighter tint of brand red for legibility on dark art
 
 def kr(size, weight=700):
     f = ImageFont.truetype(os.path.join(FONTS, 'NotoSansKR.ttf'), size)
@@ -177,10 +178,9 @@ def draw_line(d, y, segs, f, hl_pad=(12, 6), color=IVORY):
     for t, hl in segs:
         w = d.textlength(t, font=f)
         if hl:
-            top = y + asc * 0.18; bot = y + asc + desc * 0.35
-            d.rounded_rectangle((x - hl_pad[0], top - hl_pad[1], x + w + hl_pad[0], bot + hl_pad[1]),
-                                radius=int((bot - top) * 0.22), fill=RED + (255,))
-        d.text((x, y), t, font=f, fill=color + (255,))
+            d.text((x, y), t, font=f, fill=HLC + (255,), stroke_width=2, stroke_fill=(40, 8, 10, 200))
+        else:
+            d.text((x, y), t, font=f, fill=color + (255,))
         x += w
 
 def split_hl(text, words):
@@ -216,7 +216,7 @@ def emph_layer(j):
     lh = 122
     y = 470 - lh * (len(lines) - 1) // 2
     # short brand accent bar
-    d.rounded_rectangle((W / 2 - 34, y - 46, W / 2 + 34, y - 38), radius=4, fill=RED + (255,))
+    d.rectangle((W / 2 - 34, y - 46, W / 2 + 34, y - 38), fill=RED + (255,))
     for segs in lines:
         draw_line(d, y, segs, f, hl_pad=(14, 2)); y += lh
     ew = d.textlength(eng, font=fe)
@@ -236,8 +236,8 @@ def info_layer(j):
     bw = max(kw + icon, ew) + 64; bh = 118
     x0 = (W - bw) / 2; y0 = 1170
     bg = NAVY if kind == 'pin' else GREEN
-    d.rounded_rectangle((x0, y0, x0 + bw, y0 + bh), radius=22, fill=bg + (232,))
-    d.rounded_rectangle((x0, y0, x0 + 8, y0 + bh), radius=4, fill=RED + (255,)) if kind != 'pin' else None
+    d.rectangle((x0, y0, x0 + bw, y0 + bh), fill=bg + (232,))
+    d.rectangle((x0, y0, x0 + 8, y0 + bh), fill=RED + (255,)) if kind != 'pin' else None
     kx = (W - kw - icon) / 2 + icon
     if kind == 'pin':
         px, py = kx - 30, y0 + 38
@@ -254,7 +254,7 @@ def brand_layer():
     if 'brand' in _cache: return _cache['brand']
     L = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
     d.text((56, 118), 'travel_rian', font=en(40, 600), fill=IVORY + (235,))
-    d.rounded_rectangle((58, 176, 98, 180), radius=2, fill=RED + (255,))
+    d.rectangle((58, 176, 98, 180), fill=RED + (255,))
     d.text((110, 166), 'ITALY · EP.01', font=kr(22, 600), fill=IVORY + (200,))
     L = soft_shadow(L, radius=8, opacity=0.6, offset=(0, 2))
     _cache['brand'] = L
@@ -264,7 +264,7 @@ def tag_layer(text):
     if ('tag', text) in _cache: return _cache[('tag', text)]
     L = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
     f = kr(24, 700); tw = d.textlength(text, font=f)
-    d.rounded_rectangle((W - tw - 76, 126, W - 40, 170), radius=22, fill=NAVY + (220,), outline=RED + (255,), width=2)
+    d.rectangle((W - tw - 76, 126, W - 40, 170), fill=NAVY + (220,), outline=RED + (255,), width=2)
     d.text((W - tw - 58, 131), text, font=f, fill=IVORY + (255,))
     _cache[('tag', text)] = L
     return L
@@ -273,7 +273,7 @@ def endcard_layer():
     if 'end' in _cache: return _cache['end']
     L = Image.new('RGBA', (W, H), GREEN + (205,)); d = ImageDraw.Draw(L)
     t = Image.new('RGBA', (W, H), (0, 0, 0, 0)); dt = ImageDraw.Draw(t)
-    dt.rounded_rectangle((W / 2 - 34, 742, W / 2 + 34, 750), radius=4, fill=RED + (255,))
+    dt.rectangle((W / 2 - 34, 742, W / 2 + 34, 750), fill=RED + (255,))
     draw_line(dt, 790, [('다음 편에 계속…', 0)], kr(92, 900))
     fe = en(46, 500); s = 'To be continued'
     dt.text(((W - dt.textlength(s, font=fe)) / 2, 920), s, font=fe, fill=IVORY + (230,))
