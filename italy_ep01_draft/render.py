@@ -1,27 +1,92 @@
-"""EP.01 미켈란젤로의 500년짜리 복수 - 9:16 draft renderer (PIL frames -> ffmpeg)."""
-import math, subprocess, sys, os
+"""travel_rian · ITALY EP.01 미켈란젤로의 500년짜리 복수 — 9:16 draft renderer (v2).
+
+- Timing is computed from narration length (Korean syllables / speaking rate),
+  so each subtitle stays on screen only as long as it takes to say it.
+- Bilingual KR/EN subtitles in the travel_rian brand palette.
+Usage: python3 render2.py OUT.mp4   (PREVIEW=1.0,5.0 python3 render2.py  -> PNG frames)
+       RATE=6.0 to change speaking speed (syllables per second).
+"""
+import os, re, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 IMG = os.path.join(BASE, 'img')
-FONT_DIR = os.path.join(BASE, 'fonts')
+FONTS = os.path.join(BASE, 'fonts')
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(BASE, 'draft.mp4')
-PREVIEW = os.environ.get('PREVIEW')  # comma list of seconds -> save PNGs instead
-
+PREVIEW = os.environ.get('PREVIEW')
+RATE = float(os.environ.get('RATE', '6.0'))      # syllables per second
 W, H, FPS = 1080, 1920, 30
-RED = (230, 40, 40)
 
-def font(size, bold=True, han=False):
-    if han:
-        return ImageFont.truetype(os.path.join(FONT_DIR, 'BlackHanSans.ttf'), size)
-    f = ImageFont.truetype(os.path.join(FONT_DIR, 'NotoSansKR.ttf'), size)
-    try:
-        f.set_variation_by_axes([800 if bold else 500])
-    except Exception:
-        pass
-    return f
+# ---- brand palette ----
+IVORY = (247, 243, 234)   # #F7F3EA
+GREEN = (35, 61, 51)      # #233D33
+NAVY = (36, 60, 88)       # #243C58
+RED = (170, 52, 56)       # #AA3438
 
-# ---------- sources ----------
+def kr(size, weight=700):
+    f = ImageFont.truetype(os.path.join(FONTS, 'NotoSansKR.ttf'), size)
+    f.set_variation_by_axes([weight]); return f
+
+def en(size, weight=500, italic=True):
+    f = ImageFont.truetype(os.path.join(FONTS, 'PlayfairItalic.ttf' if italic else 'Playfair.ttf'), size)
+    f.set_variation_by_axes([weight]); return f
+
+# ====================== SCRIPT (KR, EN, highlight words) ======================
+SUBS = [
+    ('자신을 비판한 사람을', 'The man who criticized him —', ()),
+    ('지옥에 그려 넣었다는', 'he painted him into Hell.', ('지옥',)),
+    ('예술가가 있습니다.', 'There really was such an artist.', ()),
+    ('바로 미켈란젤로인데요.', 'His name was Michelangelo.', ('미켈란젤로',)),
+    ('로마 바티칸 시스티나 성당의', "In the Vatican's Sistine Chapel,", ()),
+    ('제단 뒤에는', 'behind the altar,', ()),
+    ("'최후의 심판'이라는", "a fresco called 'The Last Judgment'", ('최후의 심판',)),
+    ('거대한 벽화가 있습니다.', 'covers the entire wall.', ()),
+    ('죽은 자들이 육체를 되찾아', 'The dead regain their bodies', ()),
+    ('부활하는 순간을 표현한 작품으로,', 'at the moment of resurrection,', ()),
+    ('인간의 본래 모습을', 'and people in their original form', ()),
+    ('나체로 표현한 것으로 해석되는데요.', 'are shown completely naked.', ()),
+    ('당시 한 교황청 관리가', 'At the time, a papal official', ()),
+    ('성당보다는 목욕탕이나 술집에', 'said it belonged in a bathhouse or a tavern,', ()),
+    ('어울리는 그림이라고 비판했대요.', 'not in a chapel.', ()),
+    ('자, 그림의 오른쪽 아래를 보세요.', 'Now, look at the bottom right.', ('오른쪽 아래',)),
+    ('미켈란젤로는 이 사람을', 'Michelangelo painted that man', ()),
+    ('지옥의 심판관으로 그려 넣고', 'as the Judge of Hell', ('지옥의 심판관',)),
+    ('당나귀 귀까지 달아줬다고 합니다.', 'and even gave him donkey ears.', ('당나귀 귀',)),
+    ('아니, 복수를 이렇게 한다고요? ㅎㅎ', "Wait — that's how you take revenge?", ()),
+    ('500년 가까이 지난 지금도', 'Nearly 500 years later,', ('500년',)),
+    ('전 세계 사람들이 보고 있잖아요.', 'the whole world is still looking at him.', ()),
+    ('저는 이 이야기가 뭔가 통쾌하고 웃겨서', 'I found this story so satisfying and funny', ()),
+    ('그에 이끌려', 'that it led me', ()),
+    ('피렌체에 있는 미켈란젤로의', "all the way to Florence,", ()),
+    ('무덤까지 찾아갔어요.', "to Michelangelo's tomb.", ('무덤',)),
+    ('바로 산타크로체 성당입니다.', 'The Basilica of Santa Croce.', ('산타크로체 성당',)),
+    ('그런데 여러분,', 'But tell me,', ()),
+    ('이 성당에 또 누가 잠들어 있는지 아세요?', 'do you know who else rests here?', ()),
+]
+
+def spoken_len(text):
+    t = text.replace('ㅎㅎ', '')
+    t = t.replace('500', '오백')
+    syl = len(re.findall(r'[가-힣]', t))
+    d = syl / RATE
+    if 'ㅎㅎ' in text: d += 0.45                   # little laugh
+    if re.search(r'[.?!]\s*$', text.replace('ㅎㅎ', '').strip()): d += 0.30   # sentence end
+    elif text.strip().endswith(','): d += 0.15
+    else: d += 0.06
+    d += 0.15 * text.count(',') * (0 if text.strip().endswith(',') else 1)
+    return max(0.9, d)
+
+T = [0.0]
+for k, e, r in SUBS:
+    T.append(T[-1] + spoken_len(k))
+END_CARD = 2.2
+DUR = T[-1] + END_CARD
+
+def at(i, frac=0.0):
+    """time inside subtitle i (frac 0..1)."""
+    return T[i] + (T[i + 1] - T[i]) * frac
+
+# ====================== IMAGES ======================
 _src = {}
 def src(name):
     if name not in _src:
@@ -29,256 +94,200 @@ def src(name):
     return _src[name]
 
 def ease(t):
-    t = max(0.0, min(1.0, t))
-    return t * t * (3 - 2 * t)
+    t = max(0.0, min(1.0, t)); return t * t * (3 - 2 * t)
 
 def crop_frame(im, cx, cy, w, sharpen=False):
-    """9:16 crop centred on (cx,cy) with width w (source px)."""
-    h = w * 16 / 9
-    iw, ih = im.size
-    if h > ih:
-        h = ih; w = h * 9 / 16
-    if w > iw:
-        w = iw; h = w * 16 / 9
-    x0 = min(max(cx - w / 2, 0), iw - w)
-    y0 = min(max(cy - h / 2, 0), ih - h)
+    h = w * 16 / 9; iw, ih = im.size
+    if h > ih: h = ih; w = h * 9 / 16
+    if w > iw: w = iw; h = w * 16 / 9
+    x0 = min(max(cx - w / 2, 0), iw - w); y0 = min(max(cy - h / 2, 0), ih - h)
     fr = im.transform((W, H), Image.Transform.EXTENT, (x0, y0, x0 + w, y0 + h), Image.Resampling.BICUBIC)
     if sharpen and w < W * 0.8:
         fr = fr.filter(ImageFilter.UnsharpMask(radius=2, percent=70, threshold=2))
-    return fr
+    return fr, x0, y0, w
 
-# ---------- text layers ----------
-_txt = {}
-def text_layer(lines, size, han=False, y=1380, colors=None, shadow=True, stroke=0):
-    """lines: list of list-of-(text,color) segments. Returns RGBA full-frame layer."""
-    key = (repr(lines), size, han, y, stroke)
-    if key in _txt:
-        return _txt[key]
-    f = font(size, han=han)
-    layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    sh = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    d = ImageDraw.Draw(layer); ds = ImageDraw.Draw(sh)
-    lh = int(size * 1.32)
-    yy = y - lh * len(lines) // 2
-    for segs in lines:
-        tw = sum(d.textlength(t, font=f) for t, _ in segs)
-        x = (W - tw) / 2
-        for t, c in segs:
-            ds.text((x + 4, yy + 5), t, font=f, fill=(0, 0, 0, 230), stroke_width=stroke + 3, stroke_fill=(0, 0, 0, 200))
-            d.text((x, yy), t, font=f, fill=c + (255,) if len(c) == 3 else c,
-                   stroke_width=stroke, stroke_fill=(0, 0, 0, 255))
-            x += d.textlength(t, font=f)
-        yy += lh
-    if shadow:
-        sh = sh.filter(ImageFilter.GaussianBlur(6))
-        sh.alpha_composite(layer)
-        layer = sh
-    _txt[key] = layer
-    return layer
+LJ = 'lj_3840.jpg'
+MINOS_BODY = (3612, 3930, 430)
+MINOS_FACE = (3615, 3805, 300)
+MINOS_EARS = (3613, 3790, 230)
+REPL = 'REPLACE · 직접 촬영 소스'
 
-def seg(s, red_words=()):
-    """split string into (text,color) segments with red highlight words."""
-    out = [(s, (255, 255, 255))]
-    for rw in red_words:
+shots = [
+    dict(t0=T[0], t1=T[3], src=LJ, a=MINOS_BODY, b=MINOS_FACE, sharp=True, dark=0.85),
+    dict(t0=T[3], t1=T[4], src='portrait.jpg', a=(640, 700, 1000), b=(640, 650, 840), sharp=True),
+    dict(t0=T[4], t1=T[5], src='vatican.jpg', a=(1100, 1650, 1850), b=(1100, 1500, 1600), tag=REPL),
+    dict(t0=T[5], t1=T[6], src='chapel.jpg', a=(800, 733, 820), b=(1400, 733, 820)),
+    dict(t0=T[6], t1=T[8], src=LJ, a=(1920, 2300, 3000), b=(1920, 2400, 2250)),
+    dict(t0=T[8], t1=T[12], src=LJ, a=(520, 3900, 900), b=(900, 3400, 1100), sharp=True),
+    dict(t0=T[12], t1=T[15], src='ceiling.jpg', a=(1100, 1500, 1500), b=(1100, 1300, 1250), dark=0.6),
+    dict(t0=T[15], t1=T[16], src=LJ, a=(1920, 2300, 3700), b=(3420, 3650, 1350),
+         circle=(at(15, .35), at(15, .8), 3615, 3900, 230)),
+    dict(t0=T[16], t1=T[18], src=LJ, a=MINOS_BODY, b=MINOS_FACE, sharp=True),
+    dict(t0=T[18], t1=T[19], src=LJ, a=MINOS_FACE, b=MINOS_EARS, sharp=True,
+         circle=(at(18, .35), at(18, .6), 3615, 3765, 55)),
+    dict(t0=T[19], t1=T[20], src=LJ, a=(3615, 3805, 340), b=(3615, 3805, 260), sharp=True, punch=True),
+    dict(t0=T[20], t1=T[22], src='chapel.jpg', a=(1100, 733, 820), b=(1100, 733, 700), dark=0.8),
+    dict(t0=T[22], t1=T[24], src='flo1.jpg', a=(1100, 1500, 1650), b=(1100, 1350, 1400), tag=REPL),
+    dict(t0=T[24], t1=T[26], src='flo2.jpg', a=(1100, 1700, 1500), b=(1100, 1500, 1700), tag=REPL),
+    dict(t0=T[26], t1=at(26, .6), src='sc_piazza.jpg', a=(1250, 1300, 1500), b=(1250, 1250, 1250), tag=REPL),
+    dict(t0=at(26, .6), t1=T[27], src='tomb_other.jpg', a=(1100, 825, 900), b=(1100, 825, 800),
+         tag='REPLACE · 미켈란젤로 무덤 촬영본'),
+    dict(t0=T[27], t1=T[28], src='sc_facade.jpg', a=(1100, 731, 820), b=(1250, 731, 760), dark=0.7),
+    dict(t0=T[28], t1=at(28, .2), src='tomb_other.jpg', a=(900, 825, 700), b=(950, 825, 640), dark=0.55, blur=True),
+    dict(t0=at(28, .2), t1=at(28, .4), src='statue_other.jpg', a=(1100, 1500, 1400), b=(1100, 1450, 1250), dark=0.55, blur=True),
+    dict(t0=at(28, .4), t1=at(28, .6), src='tomb_other.jpg', a=(1500, 825, 700), b=(1450, 825, 640), dark=0.55, blur=True),
+    dict(t0=at(28, .6), t1=T[29], src='sc_facade.jpg', a=(1250, 731, 760), b=(1250, 731, 690), dark=0.6),
+    dict(t0=T[29], t1=DUR, src='sc_facade.jpg', a=(1250, 731, 690), b=(1250, 731, 660), dark=0.55, blur=True, endcard=True),
+]
+
+# emphasis captions: (t0, t1, KR segments, EN line)
+EMPH = [
+    (T[0], T[3], [[('자신을 비판한 사람을', 0)], [('지옥', 1), ('에 그려 넣었다', 0)]], 'He painted his critic into Hell'),
+    (T[19], T[20], [[('아니, 복수를', 0)], [('이렇게', 1), (' 한다고요?', 0)]], 'Revenge… like this?'),
+    (T[20] + 0.15, T[22], [[('500년째', 1), (' 계속되는 복수', 0)]], 'A revenge that has lasted 500 years'),
+    (T[25], T[26], [[('결국 ', 0), ('무덤까지', 1), (' 찾아감', 0)]], 'So I went all the way to his tomb'),
+]
+# info chips: (t0, t1, KR, EN, kind)
+INFO = [
+    (T[3] + 0.2, T[4], 'Michelangelo Buonarroti', '1475 – 1564', 'info'),
+    (T[6] + 0.2, T[8], '최후의 심판', 'The Last Judgment · 1536–1541', 'info'),
+    (T[12] + 0.3, T[15], '비아조 다 체세나', 'Biagio da Cesena · Papal Master of Ceremonies', 'info'),
+    (T[16] + 0.3, T[19], '지옥의 심판관 미노스', 'Minos, Judge of the Underworld', 'info'),
+    (T[26] + 0.2, T[27], '산타크로체 성당', 'Basilica di Santa Croce, Firenze', 'pin'),
+]
+
+# ====================== TEXT RENDERING ======================
+_cache = {}
+
+def soft_shadow(layer, radius=10, opacity=0.6, offset=(0, 4)):
+    a = layer.getchannel('A').point(lambda v: int(v * opacity))
+    sh = Image.new('RGBA', layer.size, (0, 0, 0, 0))
+    sh.putalpha(a)
+    sh = sh.filter(ImageFilter.GaussianBlur(radius))
+    out = Image.new('RGBA', layer.size, (0, 0, 0, 0))
+    out.alpha_composite(sh, offset)
+    out.alpha_composite(layer)
+    return out
+
+def draw_line(d, y, segs, f, hl_pad=(12, 6), color=IVORY):
+    """segs: list of (text, is_highlight). Highlight = brand red pill behind ivory text."""
+    tw = sum(d.textlength(t, font=f) for t, _ in segs)
+    x = (W - tw) / 2
+    asc, desc = f.getmetrics()
+    for t, hl in segs:
+        w = d.textlength(t, font=f)
+        if hl:
+            top = y + asc * 0.18; bot = y + asc + desc * 0.35
+            d.rounded_rectangle((x - hl_pad[0], top - hl_pad[1], x + w + hl_pad[0], bot + hl_pad[1]),
+                                radius=int((bot - top) * 0.22), fill=RED + (255,))
+        d.text((x, y), t, font=f, fill=color + (255,))
+        x += w
+
+def split_hl(text, words):
+    out = [(text, 0)]
+    for wd in words:
         nxt = []
-        for t, c in out:
-            if c != (255, 255, 255) or rw not in t:
-                nxt.append((t, c)); continue
-            parts = t.split(rw)
+        for t, h in out:
+            if h or wd not in t: nxt.append((t, h)); continue
+            parts = t.split(wd)
             for i, p in enumerate(parts):
-                if p: nxt.append((p, c))
-                if i < len(parts) - 1: nxt.append((rw, RED))
+                if p: nxt.append((p, 0))
+                if i < len(parts) - 1: nxt.append((wd, 1))
         out = nxt
     return out
 
-def info_layer(text, y=300):
-    key = ('info', text, y)
-    if key in _txt: return _txt[key]
-    f = font(40, bold=True)
-    layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    d = ImageDraw.Draw(layer)
-    tw = d.textlength(text, font=f)
-    x = (W - tw) / 2
-    sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ds = ImageDraw.Draw(sh)
-    ds.text((x + 3, y + 4), text, font=f, fill=(0, 0, 0, 240), stroke_width=3, stroke_fill=(0, 0, 0, 200))
-    sh = sh.filter(ImageFilter.GaussianBlur(4))
-    d.line((x, y + 62, x + tw, y + 62), fill=(255, 255, 255, 200), width=3)
-    d.text((x, y), text, font=f, fill=(255, 235, 200, 255))
-    sh.alpha_composite(layer)
-    _txt[key] = sh
-    return sh
+def subtitle_layer(i):
+    if ('sub', i) in _cache: return _cache[('sub', i)]
+    k, e, hl = SUBS[i]
+    L = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
+    fk = kr(56, 700); fe = en(34, 500)
+    draw_line(d, 1378, split_hl(k, hl), fk, hl_pad=(10, 4))
+    ew = d.textlength(e, font=fe)
+    d.text(((W - ew) / 2, 1468), e, font=fe, fill=IVORY + (225,))
+    L = soft_shadow(L, radius=9, opacity=0.75, offset=(0, 3))
+    _cache[('sub', i)] = L
+    return L
 
-def pin_layer(text, y=300):
-    key = ('pin', text, y)
-    if key in _txt: return _txt[key]
-    f = font(42, bold=True)
-    layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    d = ImageDraw.Draw(layer)
-    tw = d.textlength(text, font=f)
-    x = (W - tw - 50) / 2
-    # pin icon
-    px, py = x + 16, y + 26
-    d.ellipse((px - 16, py - 20, px + 16, py + 12), fill=RED)
-    d.polygon([(px - 13, py + 2), (px + 13, py + 2), (px, py + 30)], fill=RED)
-    d.ellipse((px - 6, py - 10, px + 6, py + 2), fill=(255, 255, 255))
-    sh = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ds = ImageDraw.Draw(sh)
-    ds.text((x + 53, y + 4), text, font=f, fill=(0, 0, 0, 240), stroke_width=3, stroke_fill=(0, 0, 0, 200))
-    sh = sh.filter(ImageFilter.GaussianBlur(4))
-    d.text((x + 50, y), text, font=f, fill=(255, 255, 255, 255))
-    sh.alpha_composite(layer)
-    _txt[key] = sh
-    return sh
+def emph_layer(j):
+    if ('emph', j) in _cache: return _cache[('emph', j)]
+    t0, t1, lines, eng = EMPH[j]
+    L = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
+    f = kr(88, 900); fe = en(42, 600)
+    lh = 122
+    y = 470 - lh * (len(lines) - 1) // 2
+    # short brand accent bar
+    d.rounded_rectangle((W / 2 - 34, y - 46, W / 2 + 34, y - 38), radius=4, fill=RED + (255,))
+    for segs in lines:
+        draw_line(d, y, segs, f, hl_pad=(14, 2)); y += lh
+    ew = d.textlength(eng, font=fe)
+    d.text(((W - ew) / 2, y + 6), eng, font=fe, fill=IVORY + (235,))
+    L = soft_shadow(L, radius=14, opacity=0.8, offset=(0, 5))
+    _cache[('emph', j)] = L
+    return L
 
-def tag_layer(text):
-    key = ('tag', text)
-    if key in _txt: return _txt[key]
-    f = font(28, bold=True)
-    layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    d = ImageDraw.Draw(layer)
-    tw = d.textlength(text, font=f)
-    d.rounded_rectangle((W - tw - 70, 120, W - 30, 172), radius=10, fill=(255, 200, 0, 215))
-    d.text((W - tw - 50, 125), text, font=f, fill=(20, 20, 20, 255))
-    _txt[key] = layer
-    return layer
+def info_layer(j):
+    if ('info', j) in _cache: return _cache[('info', j)]
+    t0, t1, ktxt, etxt, kind = INFO[j]
+    L = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
+    fk = kr(38, 700) if any('가' <= c <= '힣' for c in ktxt) else en(40, 700, italic=False)
+    fe = en(28, 500)
+    kw = d.textlength(ktxt, font=fk); ew = d.textlength(etxt, font=fe)
+    icon = 46 if kind == 'pin' else 0
+    bw = max(kw + icon, ew) + 64; bh = 118
+    x0 = (W - bw) / 2; y0 = 1170
+    bg = NAVY if kind == 'pin' else GREEN
+    d.rounded_rectangle((x0, y0, x0 + bw, y0 + bh), radius=22, fill=bg + (232,))
+    d.rounded_rectangle((x0, y0, x0 + 8, y0 + bh), radius=4, fill=RED + (255,)) if kind != 'pin' else None
+    kx = (W - kw - icon) / 2 + icon
+    if kind == 'pin':
+        px, py = kx - 30, y0 + 38
+        d.ellipse((px - 14, py - 16, px + 14, py + 12), fill=RED)
+        d.polygon([(px - 11, py + 3), (px + 11, py + 3), (px, py + 26)], fill=RED)
+        d.ellipse((px - 5, py - 7, px + 5, py + 3), fill=IVORY)
+    d.text((kx, y0 + 12), ktxt, font=fk, fill=IVORY + (255,))
+    d.text(((W - ew) / 2, y0 + 68), etxt, font=fe, fill=IVORY + (215,))
+    L = soft_shadow(L, radius=12, opacity=0.45, offset=(0, 4))
+    _cache[('info', j)] = L
+    return L
 
 def brand_layer():
-    key = ('brand',)
-    if key in _txt: return _txt[key]
-    f = font(30, bold=True)
-    layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-    d = ImageDraw.Draw(layer)
-    d.text((48, 128), 'TRAVEL_RIAN · ITALY EP.01', font=f, fill=(255, 255, 255, 170),
-           stroke_width=2, stroke_fill=(0, 0, 0, 120))
-    _txt[key] = layer
-    return layer
+    if 'brand' in _cache: return _cache['brand']
+    L = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
+    d.text((56, 118), 'travel_rian', font=en(40, 600), fill=IVORY + (235,))
+    d.rounded_rectangle((58, 176, 98, 180), radius=2, fill=RED + (255,))
+    d.text((110, 166), 'ITALY · EP.01', font=kr(22, 600), fill=IVORY + (200,))
+    L = soft_shadow(L, radius=8, opacity=0.6, offset=(0, 2))
+    _cache['brand'] = L
+    return L
+
+def tag_layer(text):
+    if ('tag', text) in _cache: return _cache[('tag', text)]
+    L = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
+    f = kr(24, 700); tw = d.textlength(text, font=f)
+    d.rounded_rectangle((W - tw - 76, 126, W - 40, 170), radius=22, fill=NAVY + (220,), outline=RED + (255,), width=2)
+    d.text((W - tw - 58, 131), text, font=f, fill=IVORY + (255,))
+    _cache[('tag', text)] = L
+    return L
+
+def endcard_layer():
+    if 'end' in _cache: return _cache['end']
+    L = Image.new('RGBA', (W, H), GREEN + (205,)); d = ImageDraw.Draw(L)
+    t = Image.new('RGBA', (W, H), (0, 0, 0, 0)); dt = ImageDraw.Draw(t)
+    dt.rounded_rectangle((W / 2 - 34, 742, W / 2 + 34, 750), radius=4, fill=RED + (255,))
+    draw_line(dt, 790, [('다음 편에 계속…', 0)], kr(92, 900))
+    fe = en(46, 500); s = 'To be continued'
+    dt.text(((W - dt.textlength(s, font=fe)) / 2, 920), s, font=fe, fill=IVORY + (230,))
+    draw_line(dt, 1060, [(' EP.02 ', 1), ('  산타크로체 성당 편', 0)], kr(40, 700), hl_pad=(6, 6))
+    L.alpha_composite(soft_shadow(t, radius=10, opacity=0.5))
+    _cache['end'] = L
+    return L
 
 def red_circle(img, cx, cy, r, prog):
-    """draw an animated red circle (prog 0..1 = draw-on) in frame coords."""
     d = ImageDraw.Draw(img, 'RGBA')
     end = -90 + 360 * ease(prog)
     for k in range(3):
         rr = r + k
         d.arc((cx - rr, cy - rr * 1.15, cx + rr, cy + rr * 1.15), -90, end, fill=RED + (255,), width=9)
-
-# ---------- shot list ----------
-# Each shot: (start, end, source, [(cx,cy,w) start], [(cx,cy,w) end], options)
-LJ = 'lj_3840.jpg'
-MINOS_BODY = (3612, 3930, 430)
-MINOS_FACE = (3615, 3805, 300)
-MINOS_EARS = (3613, 3790, 230)
-shots = [
-    # 1 hook
-    dict(t0=0, t1=4, src=LJ, a=MINOS_BODY, b=MINOS_FACE, sharp=True, dark=0.85),
-    # 2 portrait
-    dict(t0=4, t1=6, src='portrait.jpg', a=(640, 700, 1000), b=(640, 650, 820), sharp=True),
-    # 3 vatican
-    dict(t0=6, t1=8.5, src='vatican.jpg', a=(1100, 1650, 1850), b=(1100, 1500, 1600), tag='교체 예정 · 직접 촬영 바티칸 외부'),
-    dict(t0=8.5, t1=10.5, src='chapel.jpg', a=(700, 733, 820), b=(1500, 733, 820)),
-    dict(t0=10.5, t1=13, src=LJ, a=(1920, 2300, 3000), b=(1920, 2400, 2250)),
-    # 4 resurrection (lower-left)
-    dict(t0=13, t1=21, src=LJ, a=(520, 3900, 900), b=(900, 3400, 1100), sharp=True),
-    # 5 critic
-    dict(t0=21, t1=28, src='ceiling.jpg', a=(1100, 1500, 1500), b=(1100, 1300, 1250), dark=0.6),
-    # 6 look lower right
-    dict(t0=28, t1=31, src=LJ, a=(1920, 2300, 3700), b=(3420, 3650, 1350), circle=(28.9, 30.0, 3615, 3900, 230)),
-    # 7 minos reveal
-    dict(t0=31, t1=35.3, src=LJ, a=MINOS_BODY, b=MINOS_FACE, sharp=True),
-    dict(t0=35.3, t1=38, src=LJ, a=MINOS_FACE, b=MINOS_EARS, sharp=True, circle=(36.4, 37.0, 3615, 3765, 55)),
-    # 8 reaction
-    dict(t0=38, t1=40.6, src=LJ, a=(3615, 3805, 340), b=(3615, 3805, 260), sharp=True, punch=True),
-    dict(t0=40.6, t1=45, src='chapel.jpg', a=(1100, 733, 820), b=(1100, 733, 700), dark=0.8),
-    # 9 florence trip
-    dict(t0=45, t1=49, src='flo1.jpg', a=(1100, 1500, 1650), b=(1100, 1350, 1400), tag='교체 예정 · 직접 촬영 피렌체 거리'),
-    dict(t0=49, t1=53, src='flo2.jpg', a=(1100, 1700, 1500), b=(1100, 1500, 1700), tag='교체 예정 · 직접 촬영 피렌체 거리'),
-    # 10 santa croce
-    dict(t0=53, t1=54.8, src='sc_piazza.jpg', a=(1250, 1300, 1500), b=(1250, 1250, 1250), tag='교체 예정 · 직접 촬영 성당 외관'),
-    dict(t0=54.8, t1=56, src='tomb_other.jpg', a=(1100, 825, 900), b=(1100, 825, 800), tag='교체 필요 · 미켈란젤로 무덤 촬영본'),
-    # 11 teaser
-    dict(t0=56, t1=58, src='sc_facade.jpg', a=(1100, 731, 820), b=(1250, 731, 760), dark=0.7),
-    dict(t0=58, t1=58.6, src='tomb_other.jpg', a=(900, 825, 700), b=(950, 825, 640), dark=0.55, blur=True),
-    dict(t0=58.6, t1=59.2, src='statue_other.jpg', a=(1100, 1500, 1400), b=(1100, 1450, 1250), dark=0.55, blur=True),
-    dict(t0=59.2, t1=59.8, src='tomb_other.jpg', a=(1500, 825, 700), b=(1450, 825, 640), dark=0.55, blur=True),
-    dict(t0=59.8, t1=62, src='sc_facade.jpg', a=(1250, 731, 760), b=(1250, 731, 680), dark=0.6),
-    # end card
-    dict(t0=62, t1=64.5, src='sc_facade.jpg', a=(1250, 731, 680), b=(1250, 731, 660), dark=0.3, blur=True),
-]
-DUR = shots[-1]['t1']
-
-# narration subtitles: (t0, t1, text, red_words)
-subs = [
-    (0.0, 1.4, '자신을 비판한 사람을', ()),
-    (1.4, 2.7, '지옥에 그려 넣었다는', ('지옥',)),
-    (2.7, 4.0, '예술가가 있습니다.', ()),
-    (4.0, 6.0, '바로 미켈란젤로인데요.', ('미켈란젤로',)),
-    (6.0, 8.3, '로마 바티칸 시스티나 성당의', ()),
-    (8.3, 9.6, '제단 뒤에는', ()),
-    (9.6, 11.3, "'최후의 심판'이라는", ()),
-    (11.3, 13.0, '거대한 벽화가 있습니다.', ()),
-    (13.0, 15.0, '죽은 자들이 육체를 되찾아', ()),
-    (15.0, 17.0, '부활하는 순간을 표현한 작품으로,', ()),
-    (17.0, 19.0, '인간의 본래 모습을', ()),
-    (19.0, 21.0, '나체로 표현한 것으로 해석되는데요.', ()),
-    (21.0, 23.3, '당시 한 교황청 관리가', ()),
-    (23.3, 25.6, '성당보다는 목욕탕이나 술집에', ()),
-    (25.6, 28.0, '어울리는 그림이라고 비판했대요.', ()),
-    (28.0, 31.0, '자, 그림의 오른쪽 아래를 보세요.', ('오른쪽 아래',)),
-    (31.0, 33.3, '미켈란젤로는 이 사람을', ()),
-    (33.3, 35.5, '지옥의 심판관으로 그려 넣고', ('지옥의 심판관',)),
-    (35.5, 38.0, '당나귀 귀까지 달아줬다고 합니다.', ('당나귀 귀',)),
-    (38.0, 40.6, '아니, 복수를 이렇게 한다고요? ㅎㅎ', ()),
-    (40.6, 42.8, '500년 가까이 지난 지금도', ()),
-    (42.8, 45.0, '전 세계 사람들이 보고 있잖아요.', ()),
-    (45.0, 47.0, '저는 이 이야기가 뭔가 통쾌하고 웃겨서', ()),
-    (47.0, 49.0, '그에 이끌려', ()),
-    (49.0, 51.0, '피렌체에 있는 미켈란젤로의', ()),
-    (51.0, 53.0, '무덤까지 찾아갔어요.', ()),
-    (53.0, 56.0, '바로 산타크로체 성당입니다.', ('산타크로체 성당',)),
-    (56.0, 57.6, '그런데 여러분,', ()),
-    (57.6, 62.0, '이 성당에 또 누가 잠들어 있는지 아세요?', ()),
-]
-
-# info captions (t0,t1,text,kind)
-infos = [
-    (4.2, 6.0, 'Michelangelo (1475–1564)', 'info'),
-    (10.7, 13.0, '최후의 심판 (1536–1541)', 'info'),
-    (21.5, 28.0, '교황청 의전 담당관 비아조 다 체세나', 'info'),
-    (31.5, 38.0, '지옥의 심판관 미노스', 'info'),
-    (53.4, 56.0, 'Basilica di Santa Croce, Firenze', 'pin'),
-]
-
-# emphasis captions (t0,t1,lines, y)
-emph = [
-    (0.0, 4.0, [[('자신을 비판한 사람을', (255, 255, 255))], [('지옥', RED), ('에 그려 넣었다', (255, 255, 255))]], 520, 92),
-    (38.0, 40.6, [[('아니, 복수를', (255, 255, 255))], [('이렇게 한다고요?', (255, 220, 60))]], 560, 110),
-    (40.8, 45.0, [[('500년째', RED), (' 계속되는 복수', (255, 255, 255))]], 560, 96),
-    (50.6, 53.0, [[('결국 ', (255, 255, 255)), ('무덤까지', RED), (' 찾아감', (255, 255, 255))]], 560, 96),
-]
-
-def shot_frame(s, t):
-    p = (t - s['t0']) / (s['t1'] - s['t0'])
-    e = ease(p)
-    a, b = s['a'], s['b']
-    if s.get('punch'):
-        # quick punch-in in first 0.3s then hold
-        e = ease(min(1, p * 4))
-    cx = a[0] + (b[0] - a[0]) * e
-    cy = a[1] + (b[1] - a[1]) * e
-    w = a[2] * (b[2] / a[2]) ** e  # geometric zoom
-    fr = crop_frame(src(s['src']), cx, cy, w, sharpen=s.get('sharp', False))
-    if s.get('blur'):
-        fr = fr.filter(ImageFilter.GaussianBlur(10))
-    if 'dark' in s:
-        fr = ImageEnhance.Brightness(fr).enhance(s['dark'])
-    if s.get('circle'):
-        c0, c1, sx, sy, sr = s['circle']
-        if t >= c0:
-            im = src(s['src']); iw, ih = im.size
-            hh = w * 16 / 9
-            x0 = min(max(cx - w / 2, 0), iw - w); y0 = min(max(cy - hh / 2, 0), ih - hh)
-            sc = W / w
-            red_circle(fr, (sx - x0) * sc, (sy - y0) * sc, sr * sc, (t - c0) / (c1 - c0))
-    # vignette for text legibility
-    return fr
 
 _vig = None
 def vignette():
@@ -286,78 +295,87 @@ def vignette():
     if _vig is None:
         g = Image.new('L', (1, H))
         for y in range(H):
-            yy = y / H
-            v = 0
-            if yy > 0.6: v = int(150 * ((yy - 0.6) / 0.4) ** 1.4)
-            if yy < 0.18: v = int(110 * ((0.18 - yy) / 0.18) ** 1.5)
+            yy = y / H; v = 0
+            if yy > 0.58: v = int(165 * ((yy - 0.58) / 0.42) ** 1.3)
+            if yy < 0.16: v = int(120 * ((0.16 - yy) / 0.16) ** 1.5)
             g.putpixel((0, y), v)
-        g = g.resize((W, H))
-        _vig = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-        _vig.putalpha(g)
+        _vig = Image.new('RGBA', (W, H), (0, 0, 0, 0)); _vig.putalpha(g.resize((W, H)))
     return _vig
 
-def alpha_fade(layer, t, t0, t1, fin=0.12, fout=0.10):
-    a = min(1, (t - t0) / fin, (t1 - t) / fout)
-    if a >= 1: return layer
+def fade(layer, t, t0, t1, fin=0.15, fout=0.12, rise=0):
+    a = max(0.0, min(1.0, (t - t0) / fin, (t1 - t) / fout))
+    if a >= 1 and not rise: return layer
     l = layer.copy()
-    l.putalpha(l.getchannel('A').point(lambda v: int(v * max(0, a))))
+    if a < 1: l.putalpha(l.getchannel('A').point(lambda v: int(v * a)))
+    if rise and a < 1:
+        off = int(rise * (1 - ease(a)))
+        m = Image.new('RGBA', (W, H), (0, 0, 0, 0)); m.alpha_composite(l, (0, off)); l = m
     return l
 
+# ====================== COMPOSITE ======================
+def shot_frame(s, t):
+    p = (t - s['t0']) / max(1e-6, s['t1'] - s['t0'])
+    e = ease(min(1, p * 4)) if s.get('punch') else ease(p)
+    a, b = s['a'], s['b']
+    cx = a[0] + (b[0] - a[0]) * e; cy = a[1] + (b[1] - a[1]) * e
+    w = a[2] * (b[2] / a[2]) ** e
+    fr, x0, y0, wr = crop_frame(src(s['src']), cx, cy, w, sharpen=s.get('sharp', False))
+    if s.get('blur'): fr = fr.filter(ImageFilter.GaussianBlur(10))
+    if 'dark' in s: fr = ImageEnhance.Brightness(fr).enhance(s['dark'])
+    if s.get('circle'):
+        c0, c1, sx, sy, sr = s['circle']
+        if t >= c0:
+            sc = W / wr
+            red_circle(fr, (sx - x0) * sc, (sy - y0) * sc, sr * sc, (t - c0) / (c1 - c0))
+    return fr
+
 def render(t):
-    cur = None
-    for i, s in enumerate(shots):
-        if s['t0'] <= t < s['t1'] or (i == len(shots) - 1 and t >= s['t0']):
-            cur = i; break
-    s = shots[cur]
+    i = next((k for k, s in enumerate(shots) if s['t0'] <= t < s['t1']), len(shots) - 1)
+    s = shots[i]
     fr = shot_frame(s, t)
-    # crossfade into next shot over last 0.2s (not for flash cuts)
-    XF = 0.2
-    if cur + 1 < len(shots) and s['t1'] - t < XF and not shots[cur + 1].get('blur') and not s.get('blur'):
-        nxt = shot_frame(shots[cur + 1], shots[cur + 1]['t0'])
-        fr = Image.blend(fr, nxt, 1 - (s['t1'] - t) / XF)
+    XF = 0.18
+    if i + 1 < len(shots) and s['t1'] - t < XF and not shots[i + 1].get('blur') and not s.get('blur'):
+        fr = Image.blend(fr, shot_frame(shots[i + 1], shots[i + 1]['t0']), 1 - (s['t1'] - t) / XF)
     fr = fr.convert('RGBA')
     fr.alpha_composite(vignette())
-    if t < 62:
+    if s.get('endcard'):
+        fr.alpha_composite(fade(endcard_layer(), t, s['t0'], 1e9, fin=0.4, rise=20))
+    else:
         fr.alpha_composite(brand_layer())
-    if 'tag' in s:
-        fr.alpha_composite(tag_layer(s['tag']))
-    for t0, t1, lines, y, size in emph:
-        if t0 <= t < t1:
-            lay = text_layer(lines, size, han=True, y=y, stroke=0)
-            # pop-in scale feel via fade
-            fr.alpha_composite(alpha_fade(lay, t, t0, t1, fin=0.15))
-    for t0, t1, txt, kind in infos:
-        if t0 <= t < t1:
-            lay = info_layer(txt, y=1180) if kind == 'info' else pin_layer(txt, y=1180)
-            fr.alpha_composite(alpha_fade(lay, t, t0, t1, fin=0.2, fout=0.15))
-    for t0, t1, txt, red in subs:
-        if t0 <= t < t1:
-            lay = text_layer([seg(txt, red)], 64, y=1440)
-            fr.alpha_composite(lay)
-    if t >= 62:
-        lay = text_layer([[('다음 편에 계속…', (255, 255, 255))]], 104, han=True, y=900)
-        fr.alpha_composite(alpha_fade(lay, t, 62.0, 99, fin=0.5))
-        sub2 = text_layer([[('EP.02 산타크로체 성당 편', (255, 220, 60))]], 52, y=1060)
-        fr.alpha_composite(alpha_fade(sub2, t, 62.6, 99, fin=0.5))
-    # final fade out
-    if t > DUR - 0.4:
-        k = (DUR - t) / 0.4
-        fr = Image.blend(Image.new('RGBA', (W, H), (0, 0, 0, 255)), fr, max(0, k))
+        if 'tag' in s: fr.alpha_composite(tag_layer(s['tag']))
+        for j, (t0, t1, *_r) in enumerate(EMPH):
+            if t0 <= t < t1: fr.alpha_composite(fade(emph_layer(j), t, t0, t1, fin=0.18, rise=24))
+        for j, (t0, t1, *_r) in enumerate(INFO):
+            if t0 <= t < t1: fr.alpha_composite(fade(info_layer(j), t, t0, t1, fin=0.22, rise=14))
+        for j in range(len(SUBS)):
+            if T[j] <= t < T[j + 1]:
+                fr.alpha_composite(fade(subtitle_layer(j), t, T[j], T[j + 1], fin=0.08, fout=0.06))
+    if t > DUR - 0.35:
+        fr = Image.blend(Image.new('RGBA', (W, H), (0, 0, 0, 255)), fr, max(0, (DUR - t) / 0.35))
     return fr.convert('RGB')
 
-if PREVIEW:
-    for ts in PREVIEW.split(','):
-        render(float(ts)).save(os.path.join(BASE, f'prev_{ts}.png'))
-    sys.exit()
+def write_srt(path):
+    def ts(x):
+        ms = int(round(x * 1000)); h, ms = divmod(ms, 3600000); m, ms = divmod(ms, 60000); s_, ms = divmod(ms, 1000)
+        return f'{h:02}:{m:02}:{s_:02},{ms:03}'
+    with open(path, 'w', encoding='utf-8') as f:
+        for j, (k, e, _) in enumerate(SUBS):
+            f.write(f'{j + 1}\n{ts(T[j])} --> {ts(T[j + 1])}\n{k}\n{e}\n\n')
 
-n = int(DUR * FPS)
-cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-       '-f', 'lavfi', '-t', str(DUR), '-i', 'anullsrc=r=48000:cl=stereo',
-       '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest',
-       '-movflags', '+faststart', OUT]
-p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-for i in range(n):
-    p.stdin.write(render(i / FPS).tobytes())
-    if i % 150 == 0: print(f'{i}/{n}', flush=True)
-p.stdin.close(); p.wait()
-print('done', OUT)
+if __name__ == '__main__':
+    print(f'narration {T[-1]:.1f}s + end card {END_CARD}s = {DUR:.1f}s')
+    if PREVIEW:
+        for x in PREVIEW.split(','):
+            render(float(x)).save(os.path.join(BASE, f'p2_{x}.png'))
+        sys.exit()
+    write_srt(os.path.splitext(OUT)[0] + '.srt')
+    n = int(DUR * FPS)
+    cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
+           '-i', '-', '-f', 'lavfi', '-t', f'{DUR}', '-i', 'anullsrc=r=48000:cl=stereo',
+           '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest',
+           '-movflags', '+faststart', OUT]
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    for k in range(n):
+        p.stdin.write(render(k / FPS).tobytes())
+        if k % 300 == 0: print(f'{k}/{n}', flush=True)
+    p.stdin.close(); p.wait(); print('done', OUT)
