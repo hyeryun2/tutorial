@@ -25,8 +25,14 @@ def ease_back(x):
     x = max(0.0, min(1.0, x)); c1 = 1.70158; c3 = c1 + 1
     return 1 + c3 * (x - 1) ** 3 + c1 * (x - 1) ** 2
 
+DEHAZE = {'u5'}
 def load(n, box=None):
     im = ImageOps.exif_transpose(Image.open(PH + f'{n}.jpg')).convert('RGB')
+    if n in DEHAZE:  # photo of a screen: lift the glare so it doesn't look see-through
+        im = ImageOps.autocontrast(im, cutoff=(3, 1))
+        im = ImageEnhance.Contrast(im).enhance(1.25)
+        im = ImageEnhance.Color(im).enhance(1.25)
+        im = ImageEnhance.Brightness(im).enhance(0.95)
     if box:
         w, h = im.size
         im = im.crop((int(box[0] * w), int(box[1] * h), int(box[2] * w), int(box[3] * h)))
