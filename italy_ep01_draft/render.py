@@ -128,7 +128,7 @@ shots = [
          circle=(at(18, .35), at(18, .6), 3615, 3765, 55)),
     dict(t0=T[19], t1=T[20], src=LJ, a=(3615, 3805, 340), b=(3615, 3805, 260), sharp=True, punch=True),
     dict(t0=T[20], t1=T[22], src='chapel.jpg', a=(1100, 733, 820), b=(1100, 733, 700), dark=0.8),
-    dict(t0=T[22], t1=T[24], src='flo1.jpg', a=(1100, 1500, 1650), b=(1100, 1350, 1400), tag=REPL),
+    dict(t0=T[22], t1=T[24], src='own_smn.jpg', a=(760, 760, 843), b=(1045, 800, 720)),
     dict(t0=T[24], t1=T[26], src='flo2.jpg', a=(1100, 1700, 1500), b=(1100, 1500, 1700), tag=REPL),
     dict(t0=T[26], t1=at(26, .6), src='sc_piazza.jpg', a=(1250, 1300, 1500), b=(1250, 1250, 1250), tag=REPL),
     dict(t0=at(26, .6), t1=T[27], src='tomb_other.jpg', a=(1100, 825, 900), b=(1100, 825, 800),
