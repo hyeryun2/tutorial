@@ -13,7 +13,7 @@ SEG = [
     ("IMG_6446", 0.30, 1.136,  2.206, 3.042, False),  # 앰플 위로 손 돌리기
     ("IMG_6448", 1.00, 2.254,  3.042, 4.296, True),   # 앰플 손등에 떨어짐
     ("IMG_6426", 2.00, 3.254,  4.296, 5.550, False),  # 손 당기기
-    ("IMG_6426", 6.10, 7.354,  5.550, 6.803, True),   # 크림 삐릭 생성
+    ("IMG_6426", 6.25, 7.504,  5.550, 6.803, True),   # 크림 삐릭 생성
     ("IMG_6427", 3.22, 4.451,  6.803, 8.034, False),  # 크림 돌리기
     ("IMG_6436", 5.75, 6.586,  8.034, 8.870, True),   # 크림 발려진 손
     ("IMG_6437", 0.70, 1.536,  8.870, 9.706, False),  # 손으로 쓸기
@@ -28,11 +28,6 @@ for i, (f, s0, s1, o0, o1, rev) in enumerate(SEG):
     nfr = round(o1 * FPS) - round(o0 * FPS)
     ch = (f"[{i}:v]setpts=(PTS-STARTPTS)/{speed:.5f},fps={FPS},"
           f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,format=yuv420p")
-    if rev:
-        # 삐릭: 0.2s zoom punch 1.10 -> 1.0 and a 3-frame white flash
-        ch += (",zoompan=z='if(lt(on,6),1.10-0.0167*on,1)':d=1:s=1080x1920:fps=30"
-               ":x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
-               ",fade=t=in:st=0:d=0.07:color=white")
     ch += f",trim=end_frame={nfr},setpts=PTS-STARTPTS[v{i}]"
     filters.append(ch)
     labels.append(f"[v{i}]")
@@ -43,9 +38,15 @@ args += ["-i", REF, "-filter_complex", ";".join(filters)]
 
 enc = ["-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p",
        "-r", str(FPS), "-movflags", "+faststart"]
-# 1) with reference music (beat-sync check / preview)
+# base edit (cuts only); shake.py adds the impact shake on reveal frames
 subprocess.run(args + ["-map", "[vout]", "-map", "[aout]"] + enc +
-               ["-c:a", "aac", "-b:a", "192k", os.path.join(OUT, "magic_transition_with_music.mp4")], check=True)
-# 2) silent (add the trending sound in Instagram/TikTok)
-subprocess.run(["ffmpeg","-v","error","-y","-i",os.path.join(OUT,"magic_transition_with_music.mp4"),"-an","-c:v","copy",os.path.join(OUT,"magic_transition_no_audio.mp4")], check=True)
-print("done")
+               ["-c:a", "aac", "-b:a", "192k", os.path.join(OUT, "_base.mp4")], check=True)
+hits = ",".join(str(round(o0 * FPS)) for (_, _, _, o0, _, rev) in SEG if rev)
+here = os.path.dirname(os.path.abspath(__file__))
+subprocess.run([sys.executable, "-I", os.path.join(here, "shake.py"), os.path.join(OUT, "_base.mp4"),
+                os.path.join(OUT, "magic_transition_no_audio.mp4"), hits], check=True)
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(OUT, "magic_transition_no_audio.mp4"),
+                "-i", os.path.join(OUT, "_base.mp4"), "-map", "0:v", "-map", "1:a", "-c", "copy",
+                "-movflags", "+faststart", os.path.join(OUT, "magic_transition_with_music.mp4")], check=True)
+os.remove(os.path.join(OUT, "_base.mp4"))
+print("done", hits)
