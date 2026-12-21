@@ -119,8 +119,8 @@ shots = [
          circle=(at(0, .35), at(0, .75), 3615, 3765, 55)),
     dict(t0=T[1], t1=T[4], src=LJ, a=MINOS_BODY, b=MINOS_FACE, sharp=True, dark=0.85),
     dict(t0=T[4], t1=T[5], src='portrait.jpg', a=(640, 700, 1000), b=(640, 650, 840), sharp=True),
-    dict(t0=T[5], t1=T[6], src='own_vatican_sq.jpg', a=(900, 1300, 1350), b=(900, 1450, 1100)),
-    dict(t0=T[6], t1=T[7], src='chapel.jpg', a=(800, 733, 820), b=(1400, 733, 820)),
+    dict(t0=T[5], t1=T[6], src='own_vatican_sq.jpg', a=(900, 1450, 1100), b=(900, 1300, 1350)),
+    dict(t0=T[6], t1=T[7], src='chapel.jpg', fit=(1.0, 1.08)),
     dict(t0=T[7], t1=T[9], src=LJ, a=(1920, 2300, 3000), b=(1920, 2400, 2250)),
     dict(t0=T[9], t1=T[13], src=LJ, a=(520, 3900, 900), b=(900, 3400, 1100), sharp=True),
     dict(t0=T[13], t1=T[16], src='ceiling.jpg', a=(1100, 1500, 1500), b=(1100, 1300, 1250), dark=0.6),
@@ -129,18 +129,18 @@ shots = [
     dict(t0=T[17], t1=T[19], src=LJ, a=MINOS_BODY, b=MINOS_FACE, sharp=True),
     dict(t0=T[19], t1=T[20], src=LJ, a=MINOS_FACE, b=MINOS_EARS, sharp=True,
          circle=(at(19, .35), at(19, .6), 3615, 3765, 55)),
-    dict(t0=T[20], t1=T[22], src='own_vatican_crowd.jpg', a=(900, 1300, 1350), b=(900, 1250, 1150), dark=0.85),
-    dict(t0=T[22], t1=T[24], src='own_smn.jpg', a=(760, 760, 843), b=(1045, 800, 720)),
-    dict(t0=T[24], t1=T[25], src='own_flo_duomo.jpg', a=(1500, 719, 809), b=(600, 719, 760)),
-    dict(t0=T[25], t1=T[26], src='own_flo_arno.jpg', a=(820, 612, 689), b=(900, 612, 620)),
-    dict(t0=T[26], t1=at(26, .6), src='sc_piazza.jpg', a=(1250, 1300, 1500), b=(1250, 1250, 1250), tag=REPL),
+    dict(t0=T[20], t1=T[22], src='own_vatican_crowd.jpg', a=(900, 1250, 1150), b=(900, 1300, 1350), dark=0.85),
+    dict(t0=T[22], t1=T[24], src='own_smn.jpg', fit=(1.18, 1.0)),
+    dict(t0=T[24], t1=T[25], src='own_flo_duomo.jpg', fit=(1.18, 1.0)),
+    dict(t0=T[25], t1=T[26], src='own_flo_arno.jpg', fit=(1.18, 1.0)),
+    dict(t0=T[26], t1=at(26, .6), src='sc_piazza.jpg', a=(1250, 1300, 1650), b=(1250, 1300, 1500), tag=REPL),
     dict(t0=at(26, .6), t1=T[27], src='tomb_other.jpg', a=(1100, 825, 900), b=(1100, 825, 800),
          tag='REPLACE · 미켈란젤로 무덤 촬영본'),
-    dict(t0=T[27], t1=T[28], src='sc_facade.jpg', a=(1100, 731, 820), b=(1250, 731, 760), dark=0.7),
+    dict(t0=T[27], t1=T[28], src='sc_facade.jpg', fit=(1.0, 1.06), dark=0.7),
     dict(t0=T[28], t1=at(28, .2), src='tomb_other.jpg', a=(900, 825, 700), b=(950, 825, 640), dark=0.55, blur=True),
     dict(t0=at(28, .2), t1=at(28, .4), src='statue_other.jpg', a=(1100, 1500, 1400), b=(1100, 1450, 1250), dark=0.55, blur=True),
     dict(t0=at(28, .4), t1=at(28, .6), src='tomb_other.jpg', a=(1500, 825, 700), b=(1450, 825, 640), dark=0.55, blur=True),
-    dict(t0=at(28, .6), t1=T[29], src='sc_facade.jpg', a=(1250, 731, 760), b=(1250, 731, 690), dark=0.6),
+    dict(t0=at(28, .6), t1=T[29], src='sc_facade.jpg', fit=(1.06, 1.1), dark=0.6),
     dict(t0=T[29], t1=DUR, src='sc_facade.jpg', a=(1250, 731, 690), b=(1250, 731, 660), dark=0.55, blur=True, endcard=True),
 ]
 
@@ -316,8 +316,31 @@ def fade(layer, t, t0, t1, fin=0.15, fout=0.12, rise=0):
     return l
 
 # ====================== COMPOSITE ======================
+_fit = {}
+def fit_frame(name, z):
+    """whole landscape photo fitted to frame width (scaled by z) over a blurred cover background."""
+    if name not in _fit:
+        im = src(name); iw, ih = im.size
+        bgw = ih * 9 / 16
+        bg = im.crop((int((iw - bgw) / 2), 0, int((iw + bgw) / 2), ih)).resize((W // 4, H // 4))
+        bg = bg.filter(ImageFilter.GaussianBlur(12)).resize((W, H), Image.Resampling.BICUBIC)
+        bg = ImageEnhance.Brightness(bg).enhance(0.55)
+        fw = int(W * 1.2); fh = int(fw * ih / iw)
+        _fit[name] = (bg, im.resize((fw, fh), Image.Resampling.LANCZOS))
+    bg, fg = _fit[name]
+    w = int(W * z); h = int(fg.height * w / fg.width)
+    f = fg.resize((w, h), Image.Resampling.BICUBIC)
+    fr = bg.copy()
+    fr.paste(f, ((W - w) // 2, int(900 - h / 2)))
+    return fr
+
 def shot_frame(s, t):
     p = (t - s['t0']) / max(1e-6, s['t1'] - s['t0'])
+    if 'fit' in s:
+        z0, z1 = s['fit']
+        fr = fit_frame(s['src'], z0 + (z1 - z0) * ease(p))
+        if 'dark' in s: fr = ImageEnhance.Brightness(fr).enhance(s['dark'])
+        return fr
     e = ease(min(1, p * 4)) if s.get('punch') else ease(p)
     a, b = s['a'], s['b']
     cx = a[0] + (b[0] - a[0]) * e; cy = a[1] + (b[1] - a[1]) * e
