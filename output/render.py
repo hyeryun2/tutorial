@@ -54,6 +54,13 @@ hits = ",".join(f"{round(o0 * FPS)}:{SHAKE.get(f, 1.0)}" for (f, _, _, o0, _, re
 here = os.path.dirname(os.path.abspath(__file__))
 subprocess.run([sys.executable, "-I", os.path.join(here, "shake.py"), os.path.join(OUT, "_base.mp4"),
                 os.path.join(OUT, "magic_transition_no_audio.mp4"), hits], check=True)
+# sparkle / glossy sheen on the moisturized-hand shot
+mi = next(i for i, sg in enumerate(SEG) if sg[0] == "IMG_6438")
+sf0, sf1 = round(SEG[mi][3] * FPS), round(SEG[mi][4] * FPS)
+os.replace(os.path.join(OUT, "magic_transition_no_audio.mp4"), os.path.join(OUT, "_shaken.mp4"))
+subprocess.run([sys.executable, "-I", os.path.join(here, "sparkle.py"), os.path.join(OUT, "_shaken.mp4"),
+                os.path.join(OUT, "magic_transition_no_audio.mp4"), str(sf0), str(sf1)], check=True)
+os.remove(os.path.join(OUT, "_shaken.mp4"))
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(OUT, "magic_transition_no_audio.mp4"),
                 "-i", os.path.join(OUT, "_base.mp4"), "-map", "0:v", "-map", "1:a", "-c", "copy",
                 "-movflags", "+faststart", os.path.join(OUT, "magic_transition_with_music.mp4")], check=True)
