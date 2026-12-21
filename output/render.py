@@ -1,25 +1,33 @@
 #!/usr/bin/env python3
-"""Beat-synced magic-transition edit. Usage: render.py SRC_DIR REF_VIDEO OUT_DIR"""
+"""Beat-synced magic-transition edit. Usage: render.py SRC_DIR AUDIO_FILE AUDIO_START_SEC OUT_DIR"""
 import subprocess, sys, os
 
-SRC, REF, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
+SRC, AUD, AUD_START, OUT = sys.argv[1], sys.argv[2], float(sys.argv[3]), sys.argv[4]
 FPS = 30
 
-# (file, src_start, src_end, out_start, out_end, is_reveal)
-# out times sit on beats of the reference track (~143 BPM, beat ~0.418s)
+# "삐릭" hits land on the song's 4-beat accents, exactly as in the reference:
+# every 1.672s (4 beats at 143.5 BPM), first hit 0.805s into the video, matching
+# where the Delirious track sits in the user's Edits project.
+BAR = 1.672
+H = [0.805 + BAR * k for k in range(7)]        # 0.805, 2.477, 4.149, 5.821, 7.493, 9.165, 10.837
+HOLD = 0.627                                    # reveal held 1.5 beats, then next gesture
+
+# (file, src_start, out_start, out_end, is_reveal); src_end derived (real-time) unless given
 SEG = [
-    ("IMG_6445", 2.50, 3.87,   0.000, 1.370, False),  # 손 제스처
-    ("IMG_6445", 19.05, 19.886, 1.370, 2.206, True),  # 핑크 앰플 손 위에 삐릭
-    ("IMG_6446", 0.30, 1.136,  2.206, 3.042, False),  # 앰플 위로 손 돌리기
-    ("IMG_6448", 1.00, 2.254,  3.042, 4.296, True),   # 앰플 손등에 떨어짐
-    ("IMG_6426", 2.00, 3.254,  4.296, 5.550, False),  # 손 당기기
-    ("IMG_6426", 6.25, 7.504,  5.550, 6.803, True),   # 크림 삐릭 생성
-    ("IMG_6427", 3.22, 4.451,  6.803, 8.034, False),  # 크림 돌리기
-    ("IMG_6436", 5.75, 6.586,  8.034, 8.870, True),   # 크림 발려진 손
-    ("IMG_6437", 0.70, 1.536,  8.870, 9.706, False),  # 손으로 쓸기
-    ("IMG_6438", 17.90, 19.456, 9.706, 11.262, True), # 촉촉해진 손
-    ("IMG_6454", 0.90, 1.748, 11.262, 12.110, True),  # 아웃트로: 두 제품
+    ("IMG_6445", 2.60,  0.0,         H[0],        False),  # 손 제스처
+    ("IMG_6445", 19.05, H[0],        H[0] + HOLD, True),   # 핑크 앰플 손 위에 삐릭
+    ("IMG_6446", 0.25,  H[0] + HOLD, H[1],        False),  # 앰플 위로 손 돌리기
+    ("IMG_6448", 5.35,  H[1],        H[1] + HOLD, True),   # 앰플이 이미 손등에 묻어있음
+    ("IMG_6426", 2.10,  H[1] + HOLD, H[2],        False),  # 손 당기기
+    ("IMG_6426", 6.25,  H[2],        H[2] + HOLD, True),   # 크림 삐릭 생성
+    ("IMG_6427", 3.30,  H[2] + HOLD, H[3],        False),  # 크림 돌리기
+    ("IMG_6436", 5.75,  H[3],        H[3] + HOLD, True),   # 크림 발려진 손
+    ("IMG_6437", 0.45,  H[3] + HOLD, H[4],        False),  # 손으로 쓸기
+    ("IMG_6438", 17.90, H[4],        H[5],        True),   # 촉촉해진 손 (길게)
+    ("IMG_6454", 0.90,  H[5],        H[6],        True),   # 아웃트로: 두 제품
 ]
+SEG = [(f, s0, s0 + (o1 - o0), o0, o1, rev) for (f, s0, o0, o1, rev) in SEG]
+TOTAL = H[6]
 
 args, filters, labels = ["ffmpeg", "-v", "error", "-y"], [], []
 for i, (f, s0, s1, o0, o1, rev) in enumerate(SEG):
@@ -33,8 +41,8 @@ for i, (f, s0, s1, o0, o1, rev) in enumerate(SEG):
     labels.append(f"[v{i}]")
 filters.append("".join(labels) + f"concat=n={len(SEG)}:v=1:a=0[vout]")
 n = len(SEG)
-filters.append(f"[{n}:a]atrim=0:12.11,afade=t=out:st=11.8:d=0.3[aout]")
-args += ["-i", REF, "-filter_complex", ";".join(filters)]
+filters.append(f"[{n}:a]atrim={AUD_START}:{AUD_START + TOTAL:.3f},asetpts=PTS-STARTPTS,afade=t=out:st={TOTAL - 0.3:.3f}:d=0.3[aout]")
+args += ["-i", AUD, "-filter_complex", ";".join(filters)]
 
 enc = ["-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p",
        "-r", str(FPS), "-movflags", "+faststart"]
