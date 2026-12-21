@@ -17,7 +17,7 @@ SEG = [
     ("IMG_6445", 2.60,  0.0,         H[0],        False),  # 손 제스처
     ("IMG_6445", 19.05, H[0],        H[0] + HOLD, True),   # 핑크 앰플 손 위에 삐릭
     ("IMG_6446", 0.25,  H[0] + HOLD, H[1],        False),  # 앰플 위로 손 돌리기
-    ("IMG_6448", 5.35,  H[1],        H[1] + HOLD, True),   # 앰플이 이미 손등에 묻어있음
+    ("IMG_6448", 1.70,  H[1],        H[1] + HOLD, True),   # 방울이 손등에 똑 닿는 순간 = 박자
     ("IMG_6426", 2.10,  H[1] + HOLD, H[2],        False),  # 손 당기기
     ("IMG_6426", 6.25,  H[2],        H[2] + HOLD, True),   # 크림 삐릭 생성
     ("IMG_6427", 3.30,  H[2] + HOLD, H[3],        False),  # 크림 돌리기
@@ -49,7 +49,8 @@ enc = ["-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p"
 # base edit (cuts only); shake.py adds the impact shake on reveal frames
 subprocess.run(args + ["-map", "[vout]", "-map", "[aout]"] + enc +
                ["-c:a", "aac", "-b:a", "192k", os.path.join(OUT, "_base.mp4")], check=True)
-hits = ",".join(str(round(o0 * FPS)) for (_, _, _, o0, _, rev) in SEG if rev)
+SHAKE = {"IMG_6448": 0.6}   # lighter shake so the falling drop stays visible
+hits = ",".join(f"{round(o0 * FPS)}:{SHAKE.get(f, 1.0)}" for (f, _, _, o0, _, rev) in SEG if rev)
 here = os.path.dirname(os.path.abspath(__file__))
 subprocess.run([sys.executable, "-I", os.path.join(here, "shake.py"), os.path.join(OUT, "_base.mp4"),
                 os.path.join(OUT, "magic_transition_no_audio.mp4"), hits], check=True)
