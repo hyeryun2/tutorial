@@ -11,7 +11,7 @@ FPS = 30
 BAR = 1.672
 # measured on the track itself: the song runs a hair faster than a fixed grid, so the
 # last accents are placed on their actual onsets (7.466 / 9.126) and the video ends on the 10.798 accent
-H = [0.805, 2.485, 4.156, 5.828, 7.466, 9.126, 10.798]
+H = [0.805, 2.485, 4.156, 5.828, 7.466, 9.126, 10.13]   # end just after the 9.985 accent rings
 HOLD = 0.627                                    # reveal held 1.5 beats, then next gesture
 
 # (file, src_start, out_start, out_end, is_reveal); src_end derived (real-time) unless given
@@ -43,7 +43,7 @@ for i, (f, s0, s1, o0, o1, rev) in enumerate(SEG):
     labels.append(f"[v{i}]")
 filters.append("".join(labels) + f"concat=n={len(SEG)}:v=1:a=0[vout]")
 n = len(SEG)
-filters.append(f"[{n}:a]atrim={AUD_START}:{AUD_START + TOTAL:.3f},asetpts=PTS-STARTPTS,afade=t=out:st={TOTAL - 0.3:.3f}:d=0.3[aout]")
+filters.append(f"[{n}:a]atrim={AUD_START}:{AUD_START + TOTAL:.3f},asetpts=PTS-STARTPTS,afade=t=out:st={TOTAL - 0.12:.3f}:d=0.12[aout]")
 args += ["-i", AUD, "-filter_complex", ";".join(filters)]
 
 enc = ["-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p",
