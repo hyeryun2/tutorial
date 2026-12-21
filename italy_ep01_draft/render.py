@@ -34,6 +34,7 @@ def en(size, weight=500, italic=True):
 
 # ====================== SCRIPT (KR, EN, highlight words) ======================
 SUBS = [
+    ('아니, 복수를 이렇게 한다고요? ㅎㅎ', "Wait — that's how you take revenge?", ()),
     ('자신을 비판한 사람을', 'The man who criticized him —', ()),
     ('지옥에 그려 넣었다는', 'he painted him into Hell.', ('지옥',)),
     ('예술가가 있습니다.', 'There really was such an artist.', ()),
@@ -53,7 +54,6 @@ SUBS = [
     ('미켈란젤로는 이 사람을', 'Michelangelo painted that man', ()),
     ('지옥의 심판관으로 그려 넣고', 'as the Judge of Hell', ('지옥의 심판관',)),
     ('당나귀 귀까지 달아줬다고 합니다.', 'and even gave him donkey ears.', ('당나귀 귀',)),
-    ('아니, 복수를 이렇게 한다고요? ㅎㅎ', "Wait — that's how you take revenge?", ()),
     ('500년 가까이 지난 지금도', 'Nearly 500 years later,', ('500년',)),
     ('전 세계 사람들이 보고 있잖아요.', 'the whole world is still looking at him.', ()),
     ('저는 이 이야기가 뭔가 통쾌하고 웃겨서', 'I found this story so satisfying and funny', ()),
@@ -114,22 +114,25 @@ MINOS_EARS = (3613, 3790, 230)
 REPL = 'REPLACE · 직접 촬영 소스'
 
 shots = [
-    dict(t0=T[0], t1=T[3], src=LJ, a=MINOS_BODY, b=MINOS_FACE, sharp=True, dark=0.85),
-    dict(t0=T[3], t1=T[4], src='portrait.jpg', a=(640, 700, 1000), b=(640, 650, 840), sharp=True),
-    dict(t0=T[4], t1=T[5], src='vatican.jpg', a=(1100, 1650, 1850), b=(1100, 1500, 1600), tag=REPL),
-    dict(t0=T[5], t1=T[6], src='chapel.jpg', a=(800, 733, 820), b=(1400, 733, 820)),
-    dict(t0=T[6], t1=T[8], src=LJ, a=(1920, 2300, 3000), b=(1920, 2400, 2250)),
-    dict(t0=T[8], t1=T[12], src=LJ, a=(520, 3900, 900), b=(900, 3400, 1100), sharp=True),
-    dict(t0=T[12], t1=T[15], src='ceiling.jpg', a=(1100, 1500, 1500), b=(1100, 1300, 1250), dark=0.6),
-    dict(t0=T[15], t1=T[16], src=LJ, a=(1920, 2300, 3700), b=(3420, 3650, 1350),
-         circle=(at(15, .35), at(15, .8), 3615, 3900, 230)),
-    dict(t0=T[16], t1=T[18], src=LJ, a=MINOS_BODY, b=MINOS_FACE, sharp=True),
-    dict(t0=T[18], t1=T[19], src=LJ, a=MINOS_FACE, b=MINOS_EARS, sharp=True,
-         circle=(at(18, .35), at(18, .6), 3615, 3765, 55)),
-    dict(t0=T[19], t1=T[20], src=LJ, a=(3615, 3805, 340), b=(3615, 3805, 260), sharp=True, punch=True),
-    dict(t0=T[20], t1=T[22], src='chapel.jpg', a=(1100, 733, 820), b=(1100, 733, 700), dark=0.8),
+    # cold open: reaction over the donkey-ears punch-in
+    dict(t0=T[0], t1=T[1], src=LJ, a=(3615, 3805, 360), b=MINOS_EARS, sharp=True, punch=True,
+         circle=(at(0, .35), at(0, .75), 3615, 3765, 55)),
+    dict(t0=T[1], t1=T[4], src=LJ, a=MINOS_BODY, b=MINOS_FACE, sharp=True, dark=0.85),
+    dict(t0=T[4], t1=T[5], src='portrait.jpg', a=(640, 700, 1000), b=(640, 650, 840), sharp=True),
+    dict(t0=T[5], t1=T[6], src='own_vatican_sq.jpg', a=(900, 1300, 1350), b=(900, 1450, 1100)),
+    dict(t0=T[6], t1=T[7], src='chapel.jpg', a=(800, 733, 820), b=(1400, 733, 820)),
+    dict(t0=T[7], t1=T[9], src=LJ, a=(1920, 2300, 3000), b=(1920, 2400, 2250)),
+    dict(t0=T[9], t1=T[13], src=LJ, a=(520, 3900, 900), b=(900, 3400, 1100), sharp=True),
+    dict(t0=T[13], t1=T[16], src='ceiling.jpg', a=(1100, 1500, 1500), b=(1100, 1300, 1250), dark=0.6),
+    dict(t0=T[16], t1=T[17], src=LJ, a=(1920, 2300, 3700), b=(3420, 3650, 1350),
+         circle=(at(16, .35), at(16, .8), 3615, 3900, 230)),
+    dict(t0=T[17], t1=T[19], src=LJ, a=MINOS_BODY, b=MINOS_FACE, sharp=True),
+    dict(t0=T[19], t1=T[20], src=LJ, a=MINOS_FACE, b=MINOS_EARS, sharp=True,
+         circle=(at(19, .35), at(19, .6), 3615, 3765, 55)),
+    dict(t0=T[20], t1=T[22], src='own_vatican_crowd.jpg', a=(900, 1300, 1350), b=(900, 1250, 1150), dark=0.85),
     dict(t0=T[22], t1=T[24], src='own_smn.jpg', a=(760, 760, 843), b=(1045, 800, 720)),
-    dict(t0=T[24], t1=T[26], src='flo2.jpg', a=(1100, 1700, 1500), b=(1100, 1500, 1700), tag=REPL),
+    dict(t0=T[24], t1=T[25], src='own_flo_duomo.jpg', a=(1500, 719, 809), b=(600, 719, 760)),
+    dict(t0=T[25], t1=T[26], src='own_flo_arno.jpg', a=(820, 612, 689), b=(900, 612, 620)),
     dict(t0=T[26], t1=at(26, .6), src='sc_piazza.jpg', a=(1250, 1300, 1500), b=(1250, 1250, 1250), tag=REPL),
     dict(t0=at(26, .6), t1=T[27], src='tomb_other.jpg', a=(1100, 825, 900), b=(1100, 825, 800),
          tag='REPLACE · 미켈란젤로 무덤 촬영본'),
@@ -143,17 +146,17 @@ shots = [
 
 # emphasis captions: (t0, t1, KR segments, EN line)
 EMPH = [
-    (T[0], T[3], [[('자신을 비판한 사람을', 0)], [('지옥', 1), ('에 그려 넣었다', 0)]], 'He painted his critic into Hell'),
-    (T[19], T[20], [[('아니, 복수를', 0)], [('이렇게', 1), (' 한다고요?', 0)]], 'Revenge… like this?'),
+    (T[0], T[1], [[('아니, 복수를', 0)], [('이렇게', 1), (' 한다고요?', 0)]], 'Revenge… like this?'),
+    (T[1], T[4], [[('자신을 비판한 사람을', 0)], [('지옥', 1), ('에 그려 넣었다', 0)]], 'He painted his critic into Hell'),
     (T[20] + 0.15, T[22], [[('500년째', 1), (' 계속되는 복수', 0)]], 'A revenge that has lasted 500 years'),
     (T[25], T[26], [[('결국 ', 0), ('무덤까지', 1), (' 찾아감', 0)]], 'So I went all the way to his tomb'),
 ]
 # info chips: (t0, t1, KR, EN, kind)
 INFO = [
-    (T[3] + 0.2, T[4], 'Michelangelo Buonarroti', '1475 – 1564', 'info'),
-    (T[6] + 0.2, T[8], '최후의 심판', 'The Last Judgment · 1536–1541', 'info'),
-    (T[12] + 0.3, T[15], '비아조 다 체세나', 'Biagio da Cesena · Papal Master of Ceremonies', 'info'),
-    (T[16] + 0.3, T[19], '지옥의 심판관 미노스', 'Minos, Judge of the Underworld', 'info'),
+    (T[4] + 0.2, T[5], 'Michelangelo Buonarroti', '1475 – 1564', 'info'),
+    (T[7] + 0.2, T[9], '최후의 심판', 'The Last Judgment · 1536–1541', 'info'),
+    (T[13] + 0.3, T[16], '비아조 다 체세나', 'Biagio da Cesena · Papal Master of Ceremonies', 'info'),
+    (T[17] + 0.3, T[20], '지옥의 심판관 미노스', 'Minos, Judge of the Underworld', 'info'),
     (T[26] + 0.2, T[27], '산타크로체 성당', 'Basilica di Santa Croce, Firenze', 'pin'),
 ]
 
@@ -347,7 +350,7 @@ def render(t):
             if t0 <= t < t1: fr.alpha_composite(fade(emph_layer(j), t, t0, t1, fin=0.18, rise=24))
         for j, (t0, t1, *_r) in enumerate(INFO):
             if t0 <= t < t1: fr.alpha_composite(fade(info_layer(j), t, t0, t1, fin=0.22, rise=14))
-        for j in range(len(SUBS)):
+        for j in range(1, len(SUBS)):  # line 0 is shown as the big opening caption
             if T[j] <= t < T[j + 1]:
                 fr.alpha_composite(fade(subtitle_layer(j), t, T[j], T[j + 1], fin=0.08, fout=0.06))
     if t > DUR - 0.35:
