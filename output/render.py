@@ -9,7 +9,9 @@ FPS = 30
 # every 1.672s (4 beats at 143.5 BPM), first hit 0.805s into the video, matching
 # where the Delirious track sits in the user's Edits project.
 BAR = 1.672
-H = [0.805 + BAR * k for k in range(7)]        # 0.805, 2.477, 4.149, 5.821, 7.493, 9.165, 10.837
+# measured on the track itself: the song runs a hair faster than a fixed grid, so the
+# last accents are placed on their actual onsets (7.466 / 9.126) and the video ends on the 10.798 accent
+H = [0.805, 2.485, 4.156, 5.828, 7.466, 9.126, 10.798]
 HOLD = 0.627                                    # reveal held 1.5 beats, then next gesture
 
 # (file, src_start, out_start, out_end, is_reveal); src_end derived (real-time) unless given
@@ -65,4 +67,5 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(OUT, "magic_tr
                 "-i", os.path.join(OUT, "_base.mp4"), "-map", "0:v", "-map", "1:a", "-c", "copy",
                 "-movflags", "+faststart", os.path.join(OUT, "magic_transition_with_music.mp4")], check=True)
 os.remove(os.path.join(OUT, "_base.mp4"))
+os.remove(os.path.join(OUT, "magic_transition_no_audio.mp4"))   # deliver the music version only
 print("done", hits)
