@@ -11,7 +11,7 @@ FPS = 30
 BAR = 1.672
 # measured on the track itself: the song runs a hair faster than a fixed grid, so the
 # last accents are placed on their actual onsets (7.466 / 9.126) and the video ends on the 10.798 accent
-H = [0.805, 2.485, 4.156, 5.828, 7.466, 9.126, 10.13]   # end just after the 9.985 accent rings
+H = [0.805, 2.485, 4.156, 5.828, 7.466, 9.276]   # last = end, just after the 9.126 accent rings
 HOLD = 0.627                                    # reveal held 1.5 beats, then next gesture
 
 # (file, src_start, out_start, out_end, is_reveal); src_end derived (real-time) unless given
@@ -25,11 +25,10 @@ SEG = [
     ("IMG_6427", 3.30,  H[2] + HOLD, H[3],        False),  # 크림 돌리기
     ("IMG_6436", 5.75,  H[3],        H[3] + HOLD, True),   # 크림 발려진 손
     ("IMG_6437", 0.45,  H[3] + HOLD, H[4],        False),  # 손으로 쓸기
-    ("IMG_6438", 19.64, H[4],        H[5],        True),   # 촉촉해진 손 (길게)
-    ("IMG_6454", 0.90,  H[5],        H[6],        True),   # 아웃트로: 두 제품
+    ("IMG_6438", 17.90, H[4],        H[5],        True),   # 촉촉해진 손 (마지막 컷)
 ]
 SEG = [(f, s0, s0 + (o1 - o0), o0, o1, rev) for (f, s0, o0, o1, rev) in SEG]
-TOTAL = H[6]
+TOTAL = H[5]
 
 args, filters, labels = ["ffmpeg", "-v", "error", "-y"], [], []
 for i, (f, s0, s1, o0, o1, rev) in enumerate(SEG):
