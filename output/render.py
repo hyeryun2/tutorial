@@ -20,14 +20,15 @@ SEG = [
     ("IMG_6445", 19.05, H[0],        H[0] + HOLD, True),   # 핑크 앰플 손 위에 삐릭
     ("IMG_6446", 0.25,  H[0] + HOLD, H[1],        False),  # 앰플 위로 손 돌리기
     ("IMG_6448", 1.70,  H[1],        H[1] + HOLD, True),   # 방울이 손등에 똑 닿는 순간 = 박자
-    ("IMG_6426", 2.10,  H[1] + HOLD, H[2],        False),  # 손 당기기
+    ("IMG_6426", 1.55,  H[1] + HOLD, H[2],        False, 1.5),  # 손 당기기 (1.5배속, 합장부터)
     ("IMG_6426", 6.25,  H[2],        H[2] + HOLD, True),   # 크림 삐릭 생성
     ("IMG_6427", 3.30,  H[2] + HOLD, H[3],        False),  # 크림 돌리기
     ("IMG_6436", 5.75,  H[3],        H[3] + HOLD, True),   # 크림 발려진 손
     ("IMG_6437", 0.45,  H[3] + HOLD, H[4],        False),  # 손으로 쓸기
     ("IMG_6438", 17.90, H[4],        H[5],        True),   # 촉촉해진 손 (마지막 컷)
 ]
-SEG = [(f, s0, s0 + (o1 - o0), o0, o1, rev) for (f, s0, o0, o1, rev) in SEG]
+# optional 6th field = playback speed (default 1.0)
+SEG = [(e[0], e[1], e[1] + (e[3] - e[2]) * (e[5] if len(e) > 5 else 1.0), e[2], e[3], e[4]) for e in SEG]
 TOTAL = H[5]
 
 args, filters, labels = ["ffmpeg", "-v", "error", "-y"], [], []
