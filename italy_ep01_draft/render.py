@@ -62,7 +62,7 @@ SUBS = [
     ('당나귀 귀까지 달아줬다고 합니다.', 'and even gave him donkey ears.', ('당나귀 귀',)),
     ('심지어 500년 가까이 지난 지금도', 'And nearly 500 years later,', ('500년',)),
     ('전 세계 사람들이 보고 있잖아요. ㅎㅎ', 'the whole world is still looking at him.', ()),
-    ('저는 이 이야기가 통쾌하고 웃겨서', 'I found this story so satisfying and funny', ()),
+    ('저는 이 이야기가 너무 웃기고 인상 깊어서', 'I found this story so funny and unforgettable', ()),
     ('피렌체에 있는 미켈란젤로의', "that I went all the way to Florence,", ()),
     ('무덤까지 찾아갔어요.', "to Michelangelo's tomb.", ('무덤',)),
     ('바로 산타크로체 성당입니다.', 'The Basilica of Santa Croce.', ('산타크로체 성당',)),
@@ -140,7 +140,7 @@ shots = [
     dict(t0=T[23], t1=T[25], src=LJ, a=MINOS_BODY, b=MINOS_FACE, sharp=True),
     dict(t0=T[25], t1=T[26], src=LJ, a=MINOS_FACE, b=MINOS_EARS, sharp=True,
          circle=(at(25, .35), at(25, .6), 3615, 3765, 55)),
-    dict(t0=T[26], t1=T[28], src='own_vatican_crowd.jpg', a=(900, 1250, 1150), b=(900, 1300, 1350), dark=0.85),
+    dict(t0=T[26], t1=T[28], src='own_vatican_crowd_blur.jpg', a=(900, 1250, 1150), b=(900, 1300, 1350), dark=0.85),
     # trip to Florence
     dict(t0=T[28], t1=T[29], src='own_smn.jpg', fit=(1.18, 1.0)),
     dict(t0=T[29], t1=T[30], src='own_flo_duomo.jpg', fit=(1.18, 1.0)),
