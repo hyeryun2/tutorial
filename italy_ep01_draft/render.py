@@ -56,16 +56,16 @@ SUBS = [
     ('한 교황청 관리는', 'One papal official said', ()),
     ('목욕탕이나 술집에 어울리는', 'it belonged in a bathhouse or a tavern,', ('목욕탕이나 술집',)),
     ('그림이라고 비판했대요.', 'not in a chapel.', ()),
-    ('자, 그림의 오른쪽 아래를 보세요.', 'Now, look at the bottom right.', ('오른쪽 아래',)),
+    ('그림의 오른쪽 아래를 보세요.', 'Now, look at the bottom right.', ('오른쪽 아래',)),
     ('미켈란젤로는 이 사람을', 'Michelangelo painted that very man', ()),
     ('지옥의 심판관으로 그려 넣고', 'as the Judge of Hell', ('지옥의 심판관',)),
     ('당나귀 귀까지 달아줬다고 합니다.', 'and even gave him donkey ears.', ('당나귀 귀',)),
     ('심지어 500년 가까이 지난 지금도', 'And nearly 500 years later,', ('500년',)),
     ('전 세계 사람들이 보고 있잖아요. ㅎㅎ', 'the whole world is still looking at him.', ()),
-    ('저는 이 이야기가 너무 웃기고 인상 깊어서', 'I found this story so funny and unforgettable', ()),
+    ('저는 이 이야기가 좀 웃기고 인상 깊어서', 'I found this story so funny and unforgettable', ()),
     ('피렌체에 있는 미켈란젤로의', "that I went all the way to Florence,", ()),
     ('무덤까지 찾아갔어요.', "to Michelangelo's tomb.", ('무덤',)),
-    ('바로 산타크로체 성당입니다.', 'The Basilica of Santa Croce.', ('산타크로체 성당',)),
+    ('바로 산타크로체 성당인데요.', 'The Basilica of Santa Croce.', ('산타크로체 성당',)),
     ('그런데 여러분,', 'But tell me,', ()),
     ('이 성당에 또 누가 잠들어 있는지 아세요?', 'do you know who else rests here?', ()),
 ]
@@ -82,11 +82,37 @@ def spoken_len(text):
     d += 0.15 * text.count(',') * (0 if text.strip().endswith(',') else 1)
     return max(0.9, d)
 
-T = [0.0]
-for k, e, r in SUBS:
-    T.append(T[-1] + spoken_len(k))
-END_CARD = 2.2
-DUR = T[-1] + END_CARD
+NARR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'audio')
+if os.path.exists(os.path.join(NARR, 'words.json')):
+    # align each subtitle line to the recorded narration (char-level match against ASR words)
+    import json, difflib
+    _wj = json.load(open(os.path.join(NARR, 'words.json')))
+    keep = lambda x: re.findall(r'[가-힣0-9]', x)
+    ac, at_ = [], []
+    for w0, w1, w in _wj['words']:
+        cs = keep(w)
+        for j, c in enumerate(cs):
+            ac.append(c); at_.append(w0 + (w1 - w0) * j / max(1, len(cs)))
+    lines = [k for k, e, r in SUBS] + ['다음 편에 계속됩니다']
+    sc, owner = [], []
+    for i, k in enumerate(lines):
+        for c in keep(k): sc.append(c); owner.append(i)
+    first = {}
+    for a0, b0, n in difflib.SequenceMatcher(None, sc, ac, autojunk=False).get_matching_blocks():
+        for q in range(n): first.setdefault(owner[a0 + q], at_[b0 + q])
+    T = [0.0]
+    for i in range(1, len(lines)):
+        T.append(max(T[-1] + 0.4, first.get(i, T[-1] + 1.0) - 0.08))
+    END_CARD = _wj['dur'] + 0.9 - T[-1]
+    DUR = T[-1] + END_CARD
+    AUDIO = os.path.join(NARR, 'narr_edit.wav')
+else:
+    T = [0.0]
+    for k, e, r in SUBS:
+        T.append(T[-1] + spoken_len(k))
+    END_CARD = 2.2
+    DUR = T[-1] + END_CARD
+    AUDIO = None
 
 def at(i, frac=0.0):
     """time inside subtitle i (frac 0..1)."""
@@ -407,7 +433,7 @@ if __name__ == '__main__':
     write_srt(os.path.splitext(OUT)[0] + '.srt')
     n = int(DUR * FPS)
     cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
-           '-i', '-', '-f', 'lavfi', '-t', f'{DUR}', '-i', 'anullsrc=r=48000:cl=stereo',
+           '-i', '-'] + (['-i', AUDIO, '-af', 'apad', '-ac', '2'] if AUDIO else ['-f', 'lavfi', '-t', f'{DUR}', '-i', 'anullsrc=r=48000:cl=stereo']) + [
            '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-shortest',
            '-movflags', '+faststart', OUT]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
