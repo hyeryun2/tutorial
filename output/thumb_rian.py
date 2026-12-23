@@ -21,7 +21,7 @@ def vfont(path, size, wght=None):
 VERSIONS = {
     "en": dict(head=["Glass skin", "in 2 steps"], sub="PDRN ampoule + cream routine",
                fh=(f"{INTER}/Inter-Bold.otf", 84, None), fs=(f"{INTER}/Inter-Medium.otf", 32, None)),
-    "ko_en": dict(head=["2단계로 끝내는", "물광 피부"], sub="Glass skin in 2 steps",
+    "ko_en": dict(head=["2단계로 끝내는", "촉촉 피부"], sub="Dewy skin in 2 steps",
                   fh=(f"{FD}/Pretendard-Bold.otf", 82, None), fs=(f"{INTER}/Inter-Medium.otf", 32, None)),
     "zh": dict(head=["两步打造", "水光肌"], sub="PDRN安瓶 + 面霜 护肤步骤",
                fh=(f"{FD}/NotoSansSC.ttf", 84, 700), fs=(f"{FD}/NotoSansSC.ttf", 32, 500)),
